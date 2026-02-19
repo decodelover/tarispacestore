@@ -1,0 +1,119 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Operating Systems
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+# PHP/Composer
+vendor/
+composer.lock
+*.log
+
+# Temporary Files
+tmp/
+temp/
+cache/
+_cache/
+*.tmp
+
+# Session Files (if stored locally)
+sessions/
+sessions/*
+
+# Database Files (if using SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# Sensitive Configuration Files
+config.php.local
+settings.local.php
+.htaccess.local
+
+# User Upload Files (keep structure, ignore content)
+uploads/products/*
+uploads/testimonials/*
+uploads/payment-proofs/*
+uploads/gallery/*
+!uploads/products/.gitkeep
+!uploads/testimonials/.gitkeep
+!uploads/payment-proofs/.gitkeep
+!uploads/gallery/.gitkeep
+
+# Node Modules (if using npm)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build Files
+dist/
+build/
+/out/
+
+# OS Generated Files
+*.psd
+*.ai
+
+# Tests
+coverage/
+.phpunit.result.cache
+phpunit.result.cache
+
+# Backup Files
+*.bak
+*.backup
+*~
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Local Development
+local.php
+debug.php
+test*.php
+*-test.php
+
+# IDE Generated Files
+.classpath
+.project
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Windows
+$RECYCLE.BIN/
+.lnk
+
+# Project Specific
+/admin/email-templates/custom/
+**/node_modules/
+**/dist/
