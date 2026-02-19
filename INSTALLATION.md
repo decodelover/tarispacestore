@@ -1,6 +1,6 @@
-# Installation Guide - Syre Bijouteries Hair Project
+# Installation Guide - Syre Bijouteries Watch Project
 
-This guide will walk you through the complete installation process for the Syre Bijouteries Hair Project.
+This guide will walk you through the complete installation process for the Syre Bijouteries Watch Project.
 
 ## System Requirements
 

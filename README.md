@@ -1,11 +1,11 @@
-# Syre Bijouteries Hair Project
+# Syre Bijouteries Watch Project
 
-A comprehensive e-commerce platform for hair and jewelry products with advanced features including product management, order processing, payment integration, and user account management.
+A comprehensive e-commerce platform for premium watch products with advanced features including product management, order processing, payment integration, and user account management.
 
 ## 🌟 Features
 
 ### For Customers
-- 🛍️ **Product Catalog** - Browse and search through hair and jewelry products
+- 🛍️ **Product Catalog** - Browse and search through premium watch products
 - 🛒 **Shopping Cart** - Add/remove products with real-time updates
 - 💳 **Secure Checkout** - Multi-step checkout process with order confirmation
 - 👤 **User Accounts** - Register, login, and manage user profiles

@@ -1,6 +1,6 @@
 # Contributing to Syre Bijouteries
 
-Thank you for your interest in contributing to the Syre Bijouteries Wathc Project! We welcome contributions from the community to help make this project better.
+Thank you for your interest in contributing to the Syre Bijouteries Watch Project! We welcome contributions from the community to help make this project better.
 
 ## Code of Conduct
 
