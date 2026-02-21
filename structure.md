@@ -1,144 +1,116 @@
-# Syre Bijouteries - Project Structure
+# Project Structure
 
 ## Authentication Architecture
 
-### Separate Admin and User Systems
-- **Admin authentication**: Uses `admins` table with separate session variables (`$_SESSION['admin_id']`, etc.)
-- **User authentication**: Uses `users` table with separate session variables (`$_SESSION['user_id']`, etc.)
-- Both can be logged in simultaneously in the same browser session
+Two independent auth systems are implemented:
 
-### Admin Login
-- URL: `/admin/login.php`
-- Uses: `admins` table
-- Session variables: `admin_id`, `admin_name`, `admin_email`, `admin_role`, `admin_type`
-- Default: `admin@syrebijouteries.com` / `password`
+- Admin auth uses `admins` table and admin session keys
+- Customer auth uses `users` table and customer session keys
 
-### User Login
-- URL: `/login.php`
-- Uses: `users` table (customers only)
-- Session variables: `user_id`, `user_name`, `user_email`, `user_type`
-- Test: `customer@test.com` / `password`
+Both session contexts can exist in one browser session.
 
----
+## Main Directory Layout
 
-## File Structure
-
-```
-syre-bijouteries/
-│
-├── index.php
-├── about.php
-├── contact.php
-├── testimonial.php
-├── cart.php
-├── checkout.php
-├── login.php                  # User login (uses `users` table)
-├── register.php               # User registration
-├── logout.php                 # User logout (preserves admin session)
-├── products.php
-├── product-detail.php
-├── wishlist.php
-├── search.php
-├── faq.php
-├── forgot-password.php
-│
-├── includes/
-│   ├── config.php             # Config with separate auth functions
-│   ├── header.php             # Main site header with navigation
-│   ├── footer.php
-│   ├── functions.php
-│   └── ...
-│
-├── user/                      # Customer dashboard
-│   ├── dashboard.php
-│   ├── orders.php
-│   ├── order-detail.php
-│   ├── profile.php
-│   ├── notifications.php
-│   ├── addresses.php
-│   ├── change-password.php
-│   └── includes/
-│       └── sidebar.php
-│
-├── admin/                     # Admin panel
-│   ├── index.php              # Dashboard
-│   ├── login.php              # Admin login (uses `admins` table)
-│   ├── logout.php             # Admin logout (preserves user session)
-│   ├── products.php
-│   ├── add-product.php
-│   ├── edit-product.php
-│   ├── orders.php
-│   ├── order-detail.php
-│   ├── users.php              # Customer management
-│   ├── testimonials.php
-│   ├── gallery.php
-│   ├── messages.php
-│   ├── newsletter.php
-│   ├── reports.php
-│   ├── activity-logs.php
-│   ├── settings.php
-│   ├── profile.php
-│   └── includes/
-│       ├── header.php
-│       └── footer.php
-│
-├── legal/
-│   ├── terms.php
-│   ├── privacy.php
-│   └── refund.php
-│
-├── ajax/                      # AJAX handlers
-│   └── ...
-│
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-└── uploads/
-    ├── products/
-    ├── gallery/
-    ├── avatars/
-    ├── payment-proofs/
-    └── testimonials/
+```text
+hairProject/
+|-- admin/
+|   |-- index.php
+|   |-- products.php
+|   |-- add-product.php
+|   |-- edit-product.php
+|   |-- delete-product.php
+|   |-- orders.php
+|   |-- order-detail.php
+|   |-- users.php
+|   |-- edit-user.php
+|   |-- messages.php
+|   |-- testimonials.php
+|   |-- newsletter.php
+|   |-- email-templates.php
+|   |-- reports.php
+|   |-- activity-logs.php
+|   |-- settings.php
+|   |-- profile.php
+|   |-- login.php
+|   |-- logout.php
+|   `-- includes/
+|       |-- header.php
+|       `-- footer.php
+|-- ajax/
+|   |-- add_to_cart.php
+|   `-- add_to_wishlist.php
+|-- assets/
+|   |-- css/
+|   |-- js/
+|   `-- images/
+|-- includes/
+|   |-- config.php
+|   |-- functions.php
+|   |-- session.php
+|   |-- mailer.php
+|   |-- header.php
+|   `-- footer.php
+|-- legal/
+|-- uploads/
+|-- user/
+|   |-- dashboard.php
+|   |-- profile.php
+|   |-- orders.php
+|   |-- order-detail.php
+|   |-- addresses.php
+|   |-- notifications.php
+|   |-- change-password.php
+|   `-- includes/sidebar.php
+|-- index.php
+|-- products.php
+|-- product-detail.php
+|-- cart.php
+|-- checkout.php
+|-- login.php
+|-- register.php
+|-- search.php
+|-- database.sql
+`-- *.md
 ```
 
----
+## Important Database Tables
 
-## Database Tables
+- `admins`
+- `users`
+- `user_addresses`
+- `user_notifications`
+- `products`
+- `orders`
+- `order_items`
+- `wishlist`
+- `cart`
+- `testimonials`
+- `contact_messages`
+- `newsletter_subscribers`
+- `email_templates`
+- `activity_logs`
+- `site_settings`
 
-### `admins` - Admin Users
-- id, name, email, phone, password, role, avatar, status, last_login, created_at, updated_at
+## Key Permission Functions
 
-### `users` - Customers Only
-- id, name, email, phone, password, address, city, state, country, avatar, status, email_verified, verification_token, last_login, created_at, updated_at
+In `includes/config.php`:
 
-### `activity_logs` - Admin Activity
-- id, admin_id (FK to admins), activity_type, description, ip_address, user_agent, created_at
+- `requireAdmin()`
+- `canManageProducts()`
+- `requireProductManagementAccess()`
+- `canManageUsers()`
+- `requireUserManagementAccess()`
 
----
+## User Management Flow
 
-## Key Config Functions
+- List users: `admin/users.php`
+- Edit user: `admin/edit-user.php?id=...`
+- Suspend/activate/delete: `POST` actions on `admin/users.php` with CSRF
 
-```php
-// User authentication
-isLoggedIn()        // Check if customer is logged in
-getUserId()         // Get current user ID
-getCurrentUser()    // Get current user data
-requireLogin()      // Redirect to login if not logged in
+## Product Taxonomy Helpers
 
-// Admin authentication
-isAdminLoggedIn()   // Check if admin is logged in
-getAdminId()        // Get current admin ID
-getCurrentAdmin()   // Get current admin data
-requireAdmin()      // Redirect to admin login if not logged in
-
-// Role checks
-hasAdminRole($role) // Check admin role
-isSuperAdmin()      // Check if super admin
-
-// Backward compatibility
-isAdmin()           // Maps to isAdminLoggedIn()
-```
-
-
+- `getStoreCategoryOptions()`
+- `getStoreAudienceOptions()`
+- `getStoreStyleOptions()`
+- `getStoreCategoryIconMap()`
+- `getStoreProductPlaceholderImages()`

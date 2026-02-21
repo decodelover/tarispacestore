@@ -230,7 +230,7 @@ $flashInfo = getMessage('info');
         <p class="text-gray-500 uppercase text-xs font-semibold mt-6 mb-3 px-3">Catalog</p>
         
         <a href="products.php" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white <?php echo $currentPage === 'products' || $currentPage === 'add-product' || $currentPage === 'edit-product' ? 'active bg-gray-800 text-white' : ''; ?>">
-            <i class="bi bi-watch text-gold-400"></i>
+            <i class="bi bi-gem text-gold-400"></i>
             <span>Products</span>
         </a>
         
@@ -246,12 +246,14 @@ $flashInfo = getMessage('info');
             <?php endif; ?>
         </a>
         
-        <p class="text-gray-500 uppercase text-xs font-semibold mt-6 mb-3 px-3">Users</p>
-        
-        <a href="users.php" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white <?php echo $currentPage === 'users' ? 'active bg-gray-800 text-white' : ''; ?>">
-            <i class="bi bi-people text-gold-400"></i>
-            <span>Customers</span>
-        </a>
+        <?php if (canManageUsers()): ?>
+            <p class="text-gray-500 uppercase text-xs font-semibold mt-6 mb-3 px-3">Users</p>
+            
+            <a href="users.php" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white <?php echo in_array($currentPage, ['users', 'edit-user'], true) ? 'active bg-gray-800 text-white' : ''; ?>">
+                <i class="bi bi-people text-gold-400"></i>
+                <span>Customers</span>
+            </a>
+        <?php endif; ?>
         
         <p class="text-gray-500 uppercase text-xs font-semibold mt-6 mb-3 px-3">Engagement</p>
         
@@ -378,7 +380,7 @@ $flashInfo = getMessage('info');
                                 </a>
                             <?php endif; ?>
                             <?php if($unreadMessages > 0): ?>
-                                <a href="contact-messages.php" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50">
+                                <a href="messages.php" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50">
                                     <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
                                         <i class="bi bi-envelope text-blue-500"></i>
                                     </div>

@@ -39,7 +39,7 @@
                         window.location.href = 'products.php?search=' + encodeURIComponent(query);
                     } else if (currentPage === 'orders.php') {
                         window.location.href = 'orders.php?search=' + encodeURIComponent(query);
-                    } else if (currentPage === 'users.php') {
+                    } else if (currentPage === 'users.php' || currentPage === 'edit-user.php') {
                         window.location.href = 'users.php?search=' + encodeURIComponent(query);
                     } else {
                         window.location.href = 'products.php?search=' + encodeURIComponent(query);

@@ -9,7 +9,7 @@ require_once 'includes/header.php';
 ?>
 
 <!-- Hero Section -->
-<section class="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-16 overflow-hidden">
+<section class="site-hero-bg relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-16 overflow-hidden">
     <div class="absolute inset-0">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl animate-blob"></div>
         <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-gold-400/10 rounded-full blur-3xl animate-blob animation-delay-300"></div>
@@ -108,7 +108,7 @@ require_once 'includes/header.php';
                     
                     <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Product Information</h3>
                     <p class="text-gray-600 leading-relaxed">
-                        We strive to display our products as accurately as possible. However, colors may vary slightly due to monitor settings and photography. Product descriptions are for informational purposes and do not constitute a warranty. Watch specifications are provided by manufacturers.
+                        We strive to display our products as accurately as possible. However, colors may vary slightly due to monitor settings and photography. Product descriptions are for informational purposes and do not constitute a warranty. Product specifications are provided by manufacturers and suppliers.
                     </p>
 
                     <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Pricing</h3>
@@ -193,7 +193,7 @@ require_once 'includes/header.php';
 
                     <h3 class="text-lg font-semibold text-gray-800 mt-4 mb-2">Non-Returnable Items</h3>
                     <ul class="list-disc list-inside text-gray-600 space-y-2 ml-4">
-                        <li>Used, worn, or altered watch products</li>
+                        <li>Used, worn, or altered products</li>
                         <li>Items without original packaging</li>
                         <li>Customized or special orders</li>
                         <li>Sale items (final sale)</li>

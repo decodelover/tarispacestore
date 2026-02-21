@@ -1,198 +1,102 @@
-# Syre Bijouteries Watch Project
+# Tari Space Store (Syre Bijouteries Codebase)
 
-A comprehensive e-commerce platform for premium watch products with advanced features including product management, order processing, payment integration, and user account management.
+A production-style PHP/MySQL ecommerce project for jewelry and accessories.
 
-## 🌟 Features
+This project runs both storefront and admin panel from one codebase, with separate authentication systems for customers and admins.
 
-### For Customers
-- 🛍️ **Product Catalog** - Browse and search through premium watch products
-- 🛒 **Shopping Cart** - Add/remove products with real-time updates
-- 💳 **Secure Checkout** - Multi-step checkout process with order confirmation
-- 👤 **User Accounts** - Register, login, and manage user profiles
-- 📦 **Order Tracking** - View order history and track order status
-- ❤️ **Wishlist** - Save favorite products for later
-- 💬 **Testimonials** - Read and write product reviews
-- 📧 **Newsletter** - Subscribe to promotional emails
-- 🔔 **Notifications** - Get updates on orders and promotions
+## Overview
 
-### For Administrators
-- 📊 **Dashboard** - Monitor sales, orders, and system activity
-- 📦 **Product Management** - Add, edit, and delete products
-- 📋 **Order Management** - View, update, and manage order statuses
-- 👥 **User Management** - Manage customer accounts and roles
-- 💰 **Payment Management** - Track and verify payment submissions
-- 📨 **Email Templates** - Customize notification emails
-- 📰 **Newsletter Management** - Create and send newsletters
-- 📝 **Testimonial Approval** - Review and approve customer testimonials
-- 💬 **Message Handling** - Respond to customer inquiries
-- 📈 **Reports & Analytics** - View sales reports and activity logs
-- ⚙️ **Settings** - Configure website settings and preferences
+- Storefront URL: `http://localhost/hairProject`
+- Admin URL: `http://localhost/hairProject/admin`
+- Tech stack: PHP, MySQL/MariaDB, Tailwind utility classes, Bootstrap Icons, PHPMailer
+- Database file: `database.sql`
 
-## 🚀 Quick Start
+## Current Product Taxonomy
 
-### Prerequisites
-- PHP 7.2 or higher
-- MySQL 5.7 or higher
-- Apache/Nginx web server
-- Composer (for dependency management)
+Top categories:
+- Watches
+- Rings
+- Earrings
+- Glasses
+- Chains
 
-### Installation
+Audience options:
+- Men
+- Women
+- Unisex
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/decodelover/syre_bijouteries.git
-   cd syre_bijouteries
-   ```
+Style options:
+- Classic
+- Luxury
+- Smart
 
-2. **Install dependencies**
-   ```bash
-   composer install
-   ```
+## Customer Features
 
-3. **Setup Database**
-   ```bash
-   # Import the database schema
-   mysql -u root -p -e "CREATE DATABASE syre_bijouteries;"
-   mysql -u root -p syre_bijouteries < database.sql
-   ```
+- Product catalog with category/audience/style filtering
+- Search and pagination
+- Product detail page with multiple images
+- Cart and checkout flow
+- Wishlist
+- Account registration/login/logout
+- Profile, addresses, password change
+- Order history and order detail tracking
+- Newsletter subscribe and contact form
 
-4. **Configure Environment**
-   ```bash
-   # Copy and edit the configuration file
-   cp .env.example .env
-   # Edit .env with your database credentials and settings
-   ```
+## Admin Features
 
-5. **Set Folder Permissions**
-   ```bash
-   chmod 755 uploads/
-   chmod 755 assets/
-   ```
+- Dashboard with sales and activity widgets
+- Product add/edit/delete with image upload or URL
+- Order management and status updates
+- Message center and testimonial moderation
+- Newsletter and email templates
+- Reports and activity logs
+- Settings and admin profile
+- Customer management:
+  - View customers
+  - Edit customer profile and account fields
+  - Suspend/activate users
+  - Delete users
 
-6. **Access the Application**
-   - Customer Site: `http://localhost/hairProject`
-   - Admin Panel: `http://localhost/hairProject/admin`
+## Security and Access
 
-### Default Admin Credentials
-- Email: `admin@syre-bijouteries.com`
-- Password: Check the database or administration documentation
+- Separate admin and customer sessions
+- Password hashing with `password_hash()` / `password_verify()`
+- CSRF token helpers (`csrfField()`, `verifyCSRFToken()`)
+- Input sanitization helpers
+- Role-based admin permission checks:
+  - `canManageProducts()` / `requireProductManagementAccess()`
+  - `canManageUsers()` / `requireUserManagementAccess()`
 
-## 📁 Project Structure
+## Local Setup (Short)
 
-```
-syre_bijouteries/
-├── admin/                 # Admin panel pages
-│   ├── index.php         # Admin dashboard
-│   ├── products.php      # Manage products
-│   ├── orders.php        # Manage orders
-│   ├── users.php         # Manage customers
-│   └── includes/         # Admin templates
-├── user/                 # User profile pages
-│   ├── dashboard.php     # User dashboard
-│   ├── orders.php        # User order history
-│   └── profile.php       # User profile settings
-├── ajax/                 # AJAX endpoints
-│   ├── add_to_cart.php
-│   └── add_to_wishlist.php
-├── includes/             # Shared PHP includes
-│   ├── config.php        # Database configuration
-│   ├── functions.php     # Utility functions
-│   ├── session.php       # Session management
-│   └── mailer.php        # Email functionality
-├── assets/               # Static files
-│   ├── css/             # Stylesheets
-│   ├── js/              # JavaScript files
-│   └── images/          # Images directory
-├── uploads/             # User uploads (products, testimonials, proofs)
-├── PHPMailer/           # Email library
-├── legal/               # Legal pages (privacy, terms, etc.)
-├── index.php            # Homepage
-├── products.php         # Product listing
-├── cart.php             # Shopping cart
-├── checkout.php         # Checkout page
-└── database.sql         # Database schema
-```
+1. Clone repository:
+   - `git clone https://github.com/decodelover/tarispacestore.git`
+2. Put project under `C:\xampp\htdocs\hairProject`
+3. Create DB `syre_bijouteries`
+4. Import `database.sql`
+5. Open `includes/config.php` and confirm DB + `SITE_URL`
+6. Start Apache/MySQL from XAMPP
 
-## 🔐 Security Features
+## Default Credentials
 
-- **Password Hashing** - Secure password encryption
-- **Session Management** - Secure session handling
-- **Input Validation** - Protect against SQL injection
-- **CSRF Protection** - Cross-site request forgery prevention
-- **Email Verification** - Verify user email addresses
-- **Payment Verification** - Secure payment processing with proof verification
+Admin:
+- Email: `admin@syrebijouteries.com`
+- Password hash is seeded in `database.sql` (default password used in docs: `password`)
 
-## 💻 Technology Stack
+Test customer:
+- Email: `customer@test.com`
+- Password: `password`
 
-- **Backend**: PHP 7.2+
-- **Database**: MySQL 5.7+
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Email**: PHPMailer
-- **Payment**: Manual payment with image proof verification
+## Documentation Index
 
-## 📧 Email Configuration
+- `INSTALLATION.md` - Full installation guide
+- `QUICK_START_GUIDE.md` - Fast local start and sanity checks
+- `FEATURES_GUIDE.md` - Functional module breakdown
+- `structure.md` - File and architecture map
+- `UPGRADE_SUMMARY.md` - Upgrade and migration notes
+- `CHANGELOG.md` - Version history
+- `CONTRIBUTING.md` - Contribution workflow
 
-The system uses PHPMailer for sending emails. Configure the following in `includes/config.php`:
+## License
 
-```php
-// SMTP Configuration
-SMTP_HOST = 'smtp.gmail.com'
-SMTP_PORT = 587
-SMTP_USER = 'your-email@gmail.com'
-SMTP_PASS = 'your-app-password'
-```
-
-## 🛠️ Development
-
-### Adding New Features
-1. Create feature branch: `git checkout -b feature/your-feature`
-2. Make changes and commit: `git commit -m "Add your feature"`
-3. Push to GitHub: `git push origin feature/your-feature`
-4. Create a Pull Request
-
-### Database Migrations
-- Update `database.sql` with schema changes
-- Document changes in migration comments
-
-## 📝 Documentation
-
-- [Installation Guide](INSTALLATION.md) - Detailed setup instructions
-- [Features Guide](FEATURES_GUIDE.md) - Comprehensive feature documentation
-- [Quick Start Guide](QUICK_START_GUIDE.md) - Get started quickly
-- [Design Reference](DESIGN_REFERENCE.md) - Design specifications
-- [Upgrade Summary](UPGRADE_SUMMARY.md) - Version upgrade information
-
-## 🐛 Bug Reports & Support
-
-Found a bug? Please create an issue on GitHub with:
-- Detailed description of the bug
-- Steps to reproduce
-- Expected vs actual behavior
-- Screenshots if applicable
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Contributors
-
-- **Lead Developer**: @decodelover
-- **Contributors**: See GitHub Contributors page
-
-## 🙏 Acknowledgments
-
-- PHPMailer for email functionality
-- Bootstrap for responsive design
-- All contributors and users for their support
-
-## 📞 Contact
-
-For inquiries or support, please contact:
-- Email: support@syre-bijouteries.com
-- GitHub: [@decodelover](https://github.com/decodelover)
-
----
-
-**Last Updated**: February 2026  
-**Version**: 1.0.0  
-**Status**: Active Development
+MIT. See `LICENSE`.

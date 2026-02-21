@@ -3,6 +3,13 @@
  * Admin Products Management - Syre Bijouteries
  * List, search, filter products
  */
+require_once __DIR__ . '/../includes/config.php';
+requireProductManagementAccess();
+
+$audienceOptions = getStoreAudienceOptions();
+$styleOptions = getStoreStyleOptions();
+$categoryOptions = getStoreCategoryOptions();
+
 $pageTitle = 'Products';
 require_once 'includes/header.php';
 
@@ -14,8 +21,20 @@ $offset = ($page - 1) * $perPage;
 // Filters
 $search = isset($_GET['search']) ? sanitize($_GET['search']) : '';
 $category = isset($_GET['category']) ? sanitize($_GET['category']) : '';
+$audience = isset($_GET['audience']) ? sanitize($_GET['audience']) : '';
+$style = isset($_GET['style']) ? sanitize($_GET['style']) : '';
 $status = isset($_GET['status']) ? sanitize($_GET['status']) : '';
 $filter = isset($_GET['filter']) ? sanitize($_GET['filter']) : '';
+
+if ($audience !== '' && !in_array($audience, $audienceOptions, true)) {
+    $audience = '';
+}
+if ($style !== '' && !in_array($style, $styleOptions, true)) {
+    $style = '';
+}
+if ($category !== '' && !in_array($category, $categoryOptions, true)) {
+    $category = '';
+}
 
 // Build query
 $where = "1=1";
@@ -34,6 +53,18 @@ if ($search) {
 if ($category) {
     $where .= " AND category = ?";
     $params[] = $category;
+    $types .= "s";
+}
+
+if ($audience) {
+    $where .= " AND brand = ?";
+    $params[] = $audience;
+    $types .= "s";
+}
+
+if ($style) {
+    $where .= " AND movement_type = ?";
+    $params[] = $style;
     $types .= "s";
 }
 
@@ -71,7 +102,8 @@ $stmt->execute();
 $products = $stmt->get_result();
 
 // Get categories for filter
-$categories = $conn->query("SELECT DISTINCT category FROM products WHERE category IS NOT NULL ORDER BY category");
+$escapedCategories = array_map([$conn, 'real_escape_string'], $categoryOptions);
+$categories = $conn->query("SELECT DISTINCT category FROM products WHERE category IS NOT NULL AND category IN ('" . implode("','", $escapedCategories) . "') ORDER BY category");
 ?>
 
 <!-- Page Header -->
@@ -87,7 +119,7 @@ $categories = $conn->query("SELECT DISTINCT category FROM products WHERE categor
 
 <!-- Filters -->
 <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-6">
-    <form method="GET" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+    <form method="GET" class="grid grid-cols-1 md:grid-cols-7 gap-4">
         <div class="md:col-span-2">
             <div class="relative">
                 <i class="bi bi-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
@@ -104,6 +136,26 @@ $categories = $conn->query("SELECT DISTINCT category FROM products WHERE categor
                         <?php echo $cat['category']; ?>
                     </option>
                 <?php endwhile; ?>
+            </select>
+        </div>
+        <div>
+            <select name="audience" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
+                <option value="">All Audiences</option>
+                <?php foreach ($audienceOptions as $audienceOption): ?>
+                    <option value="<?php echo htmlspecialchars($audienceOption); ?>" <?php echo $audience === $audienceOption ? 'selected' : ''; ?>>
+                        <?php echo htmlspecialchars($audienceOption); ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div>
+            <select name="style" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
+                <option value="">All Styles</option>
+                <?php foreach ($styleOptions as $styleOption): ?>
+                    <option value="<?php echo htmlspecialchars($styleOption); ?>" <?php echo $style === $styleOption ? 'selected' : ''; ?>>
+                        <?php echo htmlspecialchars($styleOption); ?>
+                    </option>
+                <?php endforeach; ?>
             </select>
         </div>
         <div>
@@ -177,7 +229,14 @@ $categories = $conn->query("SELECT DISTINCT category FROM products WHERE categor
                                             <?php echo htmlspecialchars($product['name']); ?>
                                         </h4>
                                         <p class="text-sm text-gray-500 truncate max-w-xs">
-                                            <?php echo $product['brand']; ?> • <?php echo $product['movement_type']; ?>
+                                            <?php
+                                            $metaParts = array_filter([
+                                                $product['brand'] ?? '',
+                                                $product['movement_type'] ?? '',
+                                                $product['case_material'] ?? ''
+                                            ]);
+                                            echo htmlspecialchars(!empty($metaParts) ? implode(' - ', $metaParts) : 'No product metadata');
+                                            ?>
                                         </p>
                                         <?php if($product['featured']): ?>
                                             <span class="inline-flex items-center gap-1 text-xs text-gold-600">
@@ -249,7 +308,7 @@ $categories = $conn->query("SELECT DISTINCT category FROM products WHERE categor
                             <div class="text-gray-400">
                                 <i class="bi bi-box-seam text-4xl"></i>
                                 <p class="mt-2">No products found</p>
-                                <?php if($search || $category || $status): ?>
+                                <?php if($search || $category || $audience || $style || $status): ?>
                                     <a href="products.php" class="text-gold-600 hover:underline mt-2 inline-block">Clear filters</a>
                                 <?php else: ?>
                                     <a href="add-product.php" class="text-gold-600 hover:underline mt-2 inline-block">Add your first product</a>
@@ -270,21 +329,21 @@ $categories = $conn->query("SELECT DISTINCT category FROM products WHERE categor
             </p>
             <div class="flex items-center gap-2">
                 <?php if($page > 1): ?>
-                    <a href="?page=<?php echo $page - 1; ?>&search=<?php echo urlencode($search); ?>&category=<?php echo urlencode($category); ?>&status=<?php echo urlencode($status); ?>" 
+                    <a href="?page=<?php echo $page - 1; ?>&search=<?php echo urlencode($search); ?>&category=<?php echo urlencode($category); ?>&audience=<?php echo urlencode($audience); ?>&style=<?php echo urlencode($style); ?>&status=<?php echo urlencode($status); ?>" 
                        class="px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
                         <i class="bi bi-chevron-left"></i>
                     </a>
                 <?php endif; ?>
                 
                 <?php for($i = max(1, $page - 2); $i <= min($totalPages, $page + 2); $i++): ?>
-                    <a href="?page=<?php echo $i; ?>&search=<?php echo urlencode($search); ?>&category=<?php echo urlencode($category); ?>&status=<?php echo urlencode($status); ?>" 
+                    <a href="?page=<?php echo $i; ?>&search=<?php echo urlencode($search); ?>&category=<?php echo urlencode($category); ?>&audience=<?php echo urlencode($audience); ?>&style=<?php echo urlencode($style); ?>&status=<?php echo urlencode($status); ?>" 
                        class="px-4 py-2 rounded-lg <?php echo $i === $page ? 'bg-gold-500 text-white' : 'border border-gray-200 hover:bg-gray-50'; ?> transition">
                         <?php echo $i; ?>
                     </a>
                 <?php endfor; ?>
                 
                 <?php if($page < $totalPages): ?>
-                    <a href="?page=<?php echo $page + 1; ?>&search=<?php echo urlencode($search); ?>&category=<?php echo urlencode($category); ?>&status=<?php echo urlencode($status); ?>" 
+                    <a href="?page=<?php echo $page + 1; ?>&search=<?php echo urlencode($search); ?>&category=<?php echo urlencode($category); ?>&audience=<?php echo urlencode($audience); ?>&style=<?php echo urlencode($style); ?>&status=<?php echo urlencode($status); ?>" 
                        class="px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
                         <i class="bi bi-chevron-right"></i>
                     </a>

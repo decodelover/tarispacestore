@@ -219,6 +219,127 @@ function requireAdmin() {
     }
 }
 
+/**
+ * Product management permissions
+ */
+function canManageProducts() {
+    if (!isAdminLoggedIn()) {
+        return false;
+    }
+
+    $role = $_SESSION['admin_role'] ?? '';
+    return in_array($role, ['super_admin', 'admin', 'manager'], true);
+}
+
+function requireProductManagementAccess() {
+    requireAdmin();
+
+    if (!canManageProducts()) {
+        setMessage('error', 'You do not have permission to manage products.');
+        redirect(SITE_URL . '/admin/index.php');
+    }
+}
+
+/**
+ * User management permissions
+ */
+function canManageUsers() {
+    if (!isAdminLoggedIn()) {
+        return false;
+    }
+
+    $role = $_SESSION['admin_role'] ?? '';
+    return in_array($role, ['super_admin', 'admin'], true);
+}
+
+function requireUserManagementAccess() {
+    requireAdmin();
+
+    if (!canManageUsers()) {
+        setMessage('error', 'You do not have permission to manage users.');
+        redirect(SITE_URL . '/admin/index.php');
+    }
+}
+
+/**
+ * Store catalog taxonomy helpers
+ */
+function getStoreCategoryOptions() {
+    return ['Watches', 'Rings', 'Earrings', 'Glasses', 'Chains'];
+}
+
+function getStoreAudienceOptions() {
+    return ['Men', 'Women', 'Unisex'];
+}
+
+function getStoreStyleOptions() {
+    return ['Classic', 'Luxury', 'Smart'];
+}
+
+function getStoreCategoryIconMap() {
+    return [
+        'watches' => 'bi-watch',
+        'rings' => 'bi-gem',
+        'earrings' => 'bi-stars',
+        'glasses' => 'bi-eyeglasses',
+        'chains' => 'bi-link-45deg',
+        'default' => 'bi-grid'
+    ];
+}
+
+function getStoreProductPlaceholderImages() {
+    return [
+        'watches' => [
+            'https://i.pinimg.com/736x/ad/27/e9/ad27e9537358c630fd3720e8ca9d79a2.jpg',
+            'https://i.pinimg.com/736x/40/5e/3d/405e3d48fc5fefb0bc52290be5e6136e.jpg',
+            'https://i.pinimg.com/736x/4a/34/5e/4a345ea3b00efbd28cc363ea13846f95.jpg'
+        ],
+        'rings' => [
+            'https://i.pinimg.com/736x/5a/2d/6d/5a2d6d11a6cc0dc18b6c56e1fab9fbb6.jpg',
+            'https://i.pinimg.com/736x/ef/5d/7a/ef5d7ad9a4b955fb99fbba74099024f8.jpg',
+            'https://i.pinimg.com/736x/f4/0c/d9/f40cd9826712186a6fcb50dce69cb71d.jpg'
+        ],
+        'earrings' => [
+            'https://i.pinimg.com/736x/bf/9f/77/bf9f7761bc5ea1e42e980ed645d76ce0.jpg',
+            'https://i.pinimg.com/736x/f0/b6/84/f0b684f5bde469a016cc75d148de4446.jpg',
+            'https://i.pinimg.com/736x/ed/11/8d/ed118dff38022a278e724417495341af.jpg'
+        ],
+        'glasses' => [
+            'https://i.pinimg.com/736x/e1/03/a3/e103a3b0ccc565abebc188dc65c7d62b.jpg',
+            'https://i.pinimg.com/736x/c0/fa/d3/c0fad33bbd5554c99c741da9af52ea03.jpg',
+            'https://i.pinimg.com/736x/31/9d/ce/319dce0bb8075cc1b52c8475c03e8b84.jpg'
+        ],
+        'chains' => [
+            'https://i.pinimg.com/736x/cd/84/5a/cd845ad88bc09f43bc373139d4d366d9.jpg',
+            'https://i.pinimg.com/736x/df/a7/f2/dfa7f2e52f83d427db26d933ffc07d6a.jpg',
+            'https://i.pinimg.com/736x/c0/45/99/c04599da7350fee3562590499dce9677.jpg'
+        ],
+        'default' => [
+            'https://i.pinimg.com/736x/ad/27/e9/ad27e9537358c630fd3720e8ca9d79a2.jpg',
+            'https://i.pinimg.com/736x/5a/2d/6d/5a2d6d11a6cc0dc18b6c56e1fab9fbb6.jpg'
+        ]
+    ];
+}
+
+function getStoreProductImage($product, $productImages = null) {
+    if (!empty($product['main_image'])) {
+        if (filter_var($product['main_image'], FILTER_VALIDATE_URL)) {
+            return $product['main_image'];
+        }
+        return SITE_URL . '/uploads/products/' . $product['main_image'];
+    }
+
+    if ($productImages === null) {
+        $productImages = getStoreProductPlaceholderImages();
+    }
+
+    $categoryKey = strtolower(trim((string)($product['category'] ?? 'default')));
+    $images = $productImages[$categoryKey] ?? $productImages['default'];
+    $index = ((int)($product['id'] ?? 0)) % max(1, count($images));
+
+    return $images[$index];
+}
+
 // =============================================
 // BACKWARD COMPATIBILITY (for old code)
 // =============================================

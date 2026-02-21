@@ -183,7 +183,7 @@ function getEmailTemplate($content, $title = "Syre Bijouteries") {
         <div class='email-container'>
             <div class='email-header'>
                 <div class='logo'>Syre<span style='color:#1a1a1a;'>Bijouteries</span></div>
-                <p style='color:#fff; margin:10px 0 0 0; font-size:14px;'>Premium Luxury Watches</p>
+                <p style='color:#fff; margin:10px 0 0 0; font-size:14px;'>Premium Jewelry and Accessories</p>
             </div>
             <div class='email-body'>
                 {$content}
@@ -220,7 +220,7 @@ function sendVerificationEmail($email, $firstName, $code) {
         
         $content = "
             <h2>Welcome to Syre Bijouteries, {$firstName}! ⌚</h2>
-            <p>Thank you for creating an account with us. To complete your registration and start shopping for premium timepieces, please verify your email address.</p>
+            <p>Thank you for creating an account with us. To complete your registration and start shopping for premium jewelry and accessories, please verify your email address.</p>
             
             <div class='code-box'>
                 <p style='margin:0 0 10px 0; color:#666;'>Your Verification Code:</p>
@@ -259,12 +259,12 @@ function sendWelcomeEmail($email, $firstName) {
         $content = "
             <h2>Welcome to the Syre Bijouteries Family! 🎉</h2>
             <p>Dear {$firstName},</p>
-            <p>Your email has been verified and your account is now fully activated! We're thrilled to have you as part of our community of watch enthusiasts.</p>
+            <p>Your email has been verified and your account is now fully activated! We're thrilled to have you as part of our community of style enthusiasts.</p>
             
             <div style='background: linear-gradient(135deg, #fff9e6 0%, #fff5d6 100%); padding: 25px; border-radius: 10px; margin: 25px 0;'>
                 <h3 style='color:#D4AF37; margin-top:0;'>⌚ What's Next?</h3>
                 <ul style='margin:0; padding-left:20px;'>
-                    <li style='margin-bottom:10px;'>Browse our <strong>premium collection</strong> of smartwatches, luxury watches, and accessories</li>
+                    <li style='margin-bottom:10px;'>Browse our <strong>premium collection</strong> of watches, rings, earrings, glasses, and chains</li>
                     <li style='margin-bottom:10px;'>Save your <strong>favorite items</strong> to your wishlist</li>
                     <li style='margin-bottom:10px;'>Enjoy <strong>exclusive offers</strong> for registered members</li>
                     <li style='margin-bottom:10px;'>Track your orders from your <strong>personal dashboard</strong></li>
@@ -425,7 +425,7 @@ function sendOrderStatusEmail($email, $firstName, $orderNumber, $newStatus) {
             'delivered' => [
                 'subject' => "Your Order Has Been Delivered! ✅",
                 'icon' => '✅',
-                'message' => "Your order <strong>#{$orderNumber}</strong> has been delivered! We hope you love your new timepiece.",
+                'message' => "Your order <strong>#{$orderNumber}</strong> has been delivered! We hope you love your new purchase.",
                 'color' => '#27ae60'
             ],
             'cancelled' => [

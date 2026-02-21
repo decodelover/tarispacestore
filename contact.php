@@ -42,7 +42,7 @@ require_once 'includes/header.php';
 ?>
 
 <!-- Hero Section -->
-<section class="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-24 overflow-hidden">
+<section class="site-hero-bg relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-24 overflow-hidden">
     <!-- Animated Background -->
     <div class="absolute inset-0">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl animate-blob"></div>
@@ -336,11 +336,11 @@ require_once 'includes/header.php';
             <!-- FAQ Item 3 -->
             <div class="bg-gray-50 rounded-2xl overflow-hidden">
                 <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-6 text-left hover:bg-gray-100 transition">
-                    <span class="font-semibold text-gray-900">Are your watches authentic?</span>
+                    <span class="font-semibold text-gray-900">Are your products authentic?</span>
                     <i class="bi bi-plus-lg text-gold-500 text-xl transition-transform"></i>
                 </button>
                 <div class="faq-content hidden px-6 pb-6">
-                    <p class="text-gray-600">Yes! All our timepieces are 100% authentic and sourced directly from authorized distributors. Each watch comes with a certificate of authenticity, original manufacturer warranty, and full documentation.</p>
+                    <p class="text-gray-600">Yes. All products are quality-checked and sourced from trusted suppliers. Eligible items include authenticity and warranty details where applicable.</p>
                 </div>
             </div>
             

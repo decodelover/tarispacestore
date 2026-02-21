@@ -3,7 +3,11 @@
  * Admin Edit Product - Syre Bijouteries
  */
 require_once __DIR__ . '/../includes/config.php';
-requireAdmin();
+requireProductManagementAccess();
+
+$categoryOptions = getStoreCategoryOptions();
+$audienceOptions = getStoreAudienceOptions();
+$styleOptions = getStoreStyleOptions();
 
 // Get product ID
 $productId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
@@ -48,6 +52,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     if ($price <= 0) {
         $errors[] = 'Price must be greater than 0';
+    }
+
+    if (empty($category) || !in_array($category, $categoryOptions, true)) {
+        $errors[] = 'Please select a valid category';
+    }
+
+    $requiresAudienceAndStyle = in_array($category, ['Watches', 'Rings', 'Glasses', 'Chains'], true);
+
+    if ($requiresAudienceAndStyle) {
+        if (empty($brand) || !in_array($brand, $audienceOptions, true)) {
+            $errors[] = 'Please select a valid audience';
+        }
+
+        if (empty($movementType) || !in_array($movementType, $styleOptions, true)) {
+            $errors[] = 'Please select a valid style';
+        }
     }
     
     if ($salePrice && $salePrice >= $price) {
@@ -180,9 +200,6 @@ require_once 'includes/header.php';
 
 $additionalImages = $product['additional_images'] ? json_decode($product['additional_images'], true) : [];
 
-// Get existing values for datalists
-$existingCategories = $conn->query("SELECT DISTINCT category FROM products WHERE category IS NOT NULL ORDER BY category");
-$existingBrands = $conn->query("SELECT DISTINCT brand FROM products WHERE brand IS NOT NULL ORDER BY brand");
 $existingCaseMaterials = $conn->query("SELECT DISTINCT case_material FROM products WHERE case_material IS NOT NULL ORDER BY case_material");
 ?>
 
@@ -259,13 +276,13 @@ $existingCaseMaterials = $conn->query("SELECT DISTINCT case_material FROM produc
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Regular Price (₦) *</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Regular Price (NGN) *</label>
                         <input type="number" name="price" value="<?php echo $product['price']; ?>" required min="0" step="0.01"
                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Sale Price (₦)</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Sale Price (NGN)</label>
                         <input type="number" name="sale_price" value="<?php echo $product['sale_price']; ?>" min="0" step="0.01"
                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
                     </div>
@@ -284,36 +301,43 @@ $existingCaseMaterials = $conn->query("SELECT DISTINCT case_material FROM produc
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
-                        <input type="text" name="category" list="categories" value="<?php echo htmlspecialchars($product['category']); ?>"
-                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
-                        <datalist id="categories">
-                            <?php while($cat = $existingCategories->fetch_assoc()): ?>
-                                <option value="<?php echo $cat['category']; ?>">
-                            <?php endwhile; ?>
-                        </datalist>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                        <select name="category" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
+                            <option value="">Select category</option>
+                            <?php foreach($categoryOptions as $categoryOption): ?>
+                                <option value="<?php echo htmlspecialchars($categoryOption); ?>" <?php echo ($product['category'] ?? '') === $categoryOption ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($categoryOption); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Brand</label>
-                        <input type="text" name="brand" list="brands" value="<?php echo htmlspecialchars($product['brand'] ?? ''); ?>"
-                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
-                        <datalist id="brands">
-                            <?php while($b = $existingBrands->fetch_assoc()): ?>
-                                <option value="<?php echo $b['brand']; ?>">
-                            <?php endwhile; ?>
-                        </datalist>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Audience</label>
+                        <select name="brand" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
+                            <option value="">Select audience</option>
+                            <?php foreach($audienceOptions as $audienceOption): ?>
+                                <option value="<?php echo htmlspecialchars($audienceOption); ?>" <?php echo ($product['brand'] ?? '') === $audienceOption ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($audienceOption); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Movement Type</label>
-                        <input type="text" name="movement_type" value="<?php echo htmlspecialchars($product['movement_type'] ?? ''); ?>"
-                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
-                               placeholder="e.g., Automatic, Quartz, Mechanical">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Style</label>
+                        <select name="movement_type" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
+                            <option value="">Select style</option>
+                            <?php foreach($styleOptions as $styleOption): ?>
+                                <option value="<?php echo htmlspecialchars($styleOption); ?>" <?php echo ($product['movement_type'] ?? '') === $styleOption ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($styleOption); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Case Material</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Material</label>
                         <input type="text" name="case_material" list="case_materials" value="<?php echo htmlspecialchars($product['case_material'] ?? ''); ?>"
                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
                         <datalist id="case_materials">

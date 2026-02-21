@@ -4,7 +4,11 @@
  * Add new product with image upload
  */
 require_once __DIR__ . '/../includes/config.php';
-requireAdmin();
+requireProductManagementAccess();
+
+$categoryOptions = getStoreCategoryOptions();
+$audienceOptions = getStoreAudienceOptions();
+$styleOptions = getStoreStyleOptions();
 
 $errors = [];
 $formData = [
@@ -44,6 +48,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     if ($formData['price'] <= 0) {
         $errors[] = 'Price must be greater than 0';
+    }
+
+    if (empty($formData['category']) || !in_array($formData['category'], $categoryOptions, true)) {
+        $errors[] = 'Please select a valid category';
+    }
+
+    $requiresAudienceAndStyle = in_array($formData['category'], ['Watches', 'Rings', 'Glasses', 'Chains'], true);
+
+    if ($requiresAudienceAndStyle) {
+        if (empty($formData['brand']) || !in_array($formData['brand'], $audienceOptions, true)) {
+            $errors[] = 'Please select a valid audience';
+        }
+
+        if (empty($formData['movement_type']) || !in_array($formData['movement_type'], $styleOptions, true)) {
+            $errors[] = 'Please select a valid style';
+        }
     }
     
     if ($formData['sale_price'] && $formData['sale_price'] >= $formData['price']) {
@@ -159,11 +179,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Include header AFTER form processing
 $pageTitle = 'Add Product';
 require_once 'includes/header.php';
-
-// Get existing categories for datalist
-$existingCategories = $conn->query("SELECT DISTINCT category FROM products WHERE category IS NOT NULL ORDER BY category");
-$existingBrands = $conn->query("SELECT DISTINCT brand FROM products WHERE brand IS NOT NULL ORDER BY brand");
-$existingMovements = $conn->query("SELECT DISTINCT movement_type FROM products WHERE movement_type IS NOT NULL ORDER BY movement_type");
 ?>
 
 <!-- Page Header -->
@@ -205,7 +220,7 @@ $existingMovements = $conn->query("SELECT DISTINCT movement_type FROM products W
                         <label class="block text-sm font-medium text-gray-700 mb-2">Product Name *</label>
                         <input type="text" name="name" value="<?php echo htmlspecialchars($formData['name']); ?>" required
                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
-                               placeholder="e.g., Syre Pro Elite Smartwatch">
+                               placeholder="e.g., Syre Signature Ring Set">
                     </div>
                     
                     <div>
@@ -230,14 +245,14 @@ $existingMovements = $conn->query("SELECT DISTINCT movement_type FROM products W
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Regular Price (₦) *</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Regular Price (NGN) *</label>
                         <input type="number" name="price" value="<?php echo $formData['price']; ?>" required min="0" step="0.01"
                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
                                placeholder="0.00">
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Sale Price (₦)</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Sale Price (NGN)</label>
                         <input type="number" name="sale_price" value="<?php echo $formData['sale_price']; ?>" min="0" step="0.01"
                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
                                placeholder="Leave empty if no sale">
@@ -258,46 +273,49 @@ $existingMovements = $conn->query("SELECT DISTINCT movement_type FROM products W
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
-                        <input type="text" name="category" list="categories" value="<?php echo htmlspecialchars($formData['category']); ?>"
-                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
-                               placeholder="e.g., Smart Watches, Luxury Watches, Sports Watches">
-                        <datalist id="categories">
-                            <?php while($cat = $existingCategories->fetch_assoc()): ?>
-                                <option value="<?php echo $cat['category']; ?>">
-                            <?php endwhile; ?>
-                        </datalist>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                        <select name="category" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
+                            <option value="">Select category</option>
+                            <?php foreach($categoryOptions as $categoryOption): ?>
+                                <option value="<?php echo htmlspecialchars($categoryOption); ?>" <?php echo $formData['category'] === $categoryOption ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($categoryOption); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="text-xs text-gray-500 mt-1">Store categories: Watches, Rings, Earrings, Glasses, Chains.</p>
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Brand</label>
-                        <input type="text" name="brand" list="brands" value="<?php echo htmlspecialchars($formData['brand']); ?>"
-                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
-                               placeholder="e.g., Syre, Syre Prestige, Syre Sport">
-                        <datalist id="brands">
-                            <?php while($brand = $existingBrands->fetch_assoc()): ?>
-                                <option value="<?php echo $brand['brand']; ?>">
-                            <?php endwhile; ?>
-                        </datalist>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Audience</label>
+                        <select name="brand" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
+                            <option value="">Select audience</option>
+                            <?php foreach($audienceOptions as $audienceOption): ?>
+                                <option value="<?php echo htmlspecialchars($audienceOption); ?>" <?php echo $formData['brand'] === $audienceOption ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($audienceOption); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="text-xs text-gray-500 mt-1">Required for Watches, Rings, Glasses, and Chains.</p>
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Movement Type</label>
-                        <input type="text" name="movement_type" list="movements" value="<?php echo htmlspecialchars($formData['movement_type']); ?>"
-                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
-                               placeholder="e.g., Automatic, Quartz, Digital">
-                        <datalist id="movements">
-                            <?php while($mov = $existingMovements->fetch_assoc()): ?>
-                                <option value="<?php echo $mov['movement_type']; ?>">
-                            <?php endwhile; ?>
-                        </datalist>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Style</label>
+                        <select name="movement_type" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500">
+                            <option value="">Select style</option>
+                            <?php foreach($styleOptions as $styleOption): ?>
+                                <option value="<?php echo htmlspecialchars($styleOption); ?>" <?php echo $formData['movement_type'] === $styleOption ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($styleOption); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="text-xs text-gray-500 mt-1">Available styles: Classic, Luxury, Smart.</p>
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Case Material</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Material</label>
                         <input type="text" name="case_material" value="<?php echo htmlspecialchars($formData['case_material']); ?>"
                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
-                               placeholder="e.g., Titanium, Stainless Steel, Gold">
+                               placeholder="e.g., Stainless Steel, Gold Plated, Leather">
                     </div>
                 </div>
             </div>

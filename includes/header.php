@@ -1,4 +1,4 @@
-<?php 
+<?php
 require_once __DIR__ . '/config.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 
@@ -20,34 +20,55 @@ $siteName = getSiteDisplayName(SITE_NAME);
 $siteEmail = getSetting('site_email', ADMIN_EMAIL);
 $sitePhone = getSetting('site_phone', '+2348000000000');
 $sitePhoneHref = formatPhoneLink($sitePhone);
-$siteDescription = getSetting('site_description', 'Premium luxury watches, smartwatches and accessories for the discerning individual');
+$siteDescription = getSetting('site_description', 'Premium jewelry store for watches, rings, earrings, glasses, and chains.');
 $shippingThreshold = (float) getSetting('free_shipping_threshold', '0');
 $shippingAnnouncement = $shippingThreshold > 0
     ? 'Free Shipping on Orders Over ' . formatPrice($shippingThreshold)
     : 'Fast Nationwide Shipping';
 $whatsAppNumber = getSetting('social_whatsapp', $sitePhone);
 $whatsAppLink = formatWhatsAppLink($whatsAppNumber);
+$isLocalEnvironment =
+    stripos(SITE_URL, 'localhost') !== false ||
+    stripos($_SERVER['HTTP_HOST'] ?? '', 'localhost') !== false ||
+    ($_SERVER['HTTP_HOST'] ?? '') === '127.0.0.1';
+$requestCacheVersion = $isLocalEnvironment ? (string) time() : null;
+$globalHeroImagePath = __DIR__ . '/../uploads/hero image.jpg';
+$globalHeroImageVersion = file_exists($globalHeroImagePath)
+    ? ($requestCacheVersion ?? (string) filemtime($globalHeroImagePath))
+    : ($requestCacheVersion ?? date('YmdHis'));
+$globalHeroImageUrl = file_exists($globalHeroImagePath)
+    ? SITE_URL . '/uploads/' . rawurlencode('hero image.jpg') . '?v=' . $globalHeroImageVersion
+    : 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=1800&q=80';
+$mainCssPath = __DIR__ . '/../assets/css/style.css';
+$mainCssUrl = 'assets/css/style.css';
+if (file_exists($mainCssPath)) {
+    $mainCssUrl .= '?v=' . ($requestCacheVersion ?? (string) filemtime($mainCssPath));
+}
 
-$categoryIconMap = [
-    'smart watches' => 'bi-smartwatch',
-    'luxury watches' => 'bi-gem',
-    'classic watches' => 'bi-watch',
-    'sports watches' => 'bi-stopwatch',
-    'women watches' => 'bi-heart',
-    'accessories' => 'bi-bag-heart',
-    'default' => 'bi-grid'
-];
+if ($isLocalEnvironment) {
+    if (function_exists('opcache_reset')) {
+        @opcache_reset();
+    }
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+    header('Expires: 0');
+}
+
+$categoryIconMap = getStoreCategoryIconMap();
 
 $navCategories = [];
+$allowedNavCategories = getStoreCategoryOptions();
 $navCategoriesResult = @$conn->query("SELECT DISTINCT category FROM products WHERE status = 'active' AND category IS NOT NULL AND category != '' ORDER BY category ASC LIMIT 6");
 if ($navCategoriesResult instanceof mysqli_result) {
     while ($row = $navCategoriesResult->fetch_assoc()) {
-        $navCategories[] = $row['category'];
+        if (in_array($row['category'], $allowedNavCategories, true)) {
+            $navCategories[] = $row['category'];
+        }
     }
 }
 
 if (empty($navCategories)) {
-    $navCategories = ['Smart Watches', 'Luxury Watches', 'Classic Watches', 'Sports Watches', 'Accessories'];
+    $navCategories = $allowedNavCategories;
 }
 ?>
 <!DOCTYPE html>
@@ -57,20 +78,20 @@ if (empty($navCategories)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<?php echo htmlspecialchars($siteDescription); ?>">
     <title><?php echo isset($pageTitle) ? $pageTitle . ' - ' . $siteName : $siteName; ?></title>
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
+
     <!-- AOS Animation Library -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -141,23 +162,55 @@ if (empty($navCategories)) {
             }
         }
     </script>
-    
+
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($mainCssUrl, ENT_QUOTES); ?>">
+
     <style>
+        :root {
+            --site-hero-image: url('<?php echo htmlspecialchars($globalHeroImageUrl, ENT_QUOTES); ?>');
+        }
+
         body { font-family: 'Inter', sans-serif; }
         h1, h2, h3, h4, h5, h6, .font-playfair { font-family: 'Playfair Display', serif; }
-        
+
+        .site-hero-bg {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: transparent !important;
+        }
+
+        .site-hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            background-image: var(--site-hero-image);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(4px);
+            transform: scale(1.06);
+            z-index: -2;
+        }
+
+        .site-hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(5, 10, 25, 0.3), rgba(10, 15, 30, 0.18));
+            z-index: -1;
+        }
+
         /* Smooth Scrolling */
         html { scroll-behavior: smooth; }
-        
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #f1f1f1; }
         ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #B4941F; }
-        
+
         /* Navigation Underline Animation */
         .nav-link { position: relative; }
         .nav-link::after {
@@ -172,14 +225,14 @@ if (empty($navCategories)) {
         }
         .nav-link:hover::after,
         .nav-link.active::after { width: 100%; }
-        
+
         /* Glass Morphism Effect */
         .glass {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
-        
+
         /* Gradient Text */
         .gradient-text {
             background: linear-gradient(135deg, #D4AF37, #FFD700);
@@ -187,7 +240,7 @@ if (empty($navCategories)) {
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         /* Button Glow */
         .btn-glow {
             box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
@@ -197,7 +250,7 @@ if (empty($navCategories)) {
             box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
             transform: translateY(-2px);
         }
-        
+
         /* Card Hover Effect */
         .card-hover {
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -206,18 +259,18 @@ if (empty($navCategories)) {
             transform: translateY(-10px);
             box-shadow: 0 25px 50px rgba(212, 175, 55, 0.15);
         }
-        
+
         /* Image Zoom */
         .img-zoom { overflow: hidden; }
         .img-zoom img { transition: transform 0.5s ease; }
         .img-zoom:hover img { transform: scale(1.1); }
-        
+
         /* Floating Animation */
         .floating { animation: float 6s ease-in-out infinite; }
         .floating-delay-1 { animation-delay: 1s; }
         .floating-delay-2 { animation-delay: 2s; }
         .floating-delay-3 { animation-delay: 3s; }
-        
+
         /* Dropdown Menu */
         .dropdown-menu {
             opacity: 0;
@@ -230,7 +283,7 @@ if (empty($navCategories)) {
             visibility: visible;
             transform: translateY(0);
         }
-        
+
         /* Mobile Menu Bottom Sheet */
         .mobile-menu {
             opacity: 0;
@@ -253,7 +306,7 @@ if (empty($navCategories)) {
         .mobile-menu.active .mobile-menu-sheet {
             transform: translateY(0);
         }
-        
+
         /* Page Transition */
         .page-enter { animation: fadeIn 0.5s ease-out; }
 
@@ -498,7 +551,7 @@ if (empty($navCategories)) {
                 <a href="<?php echo SITE_URL; ?>/index.php" class="nav-link text-gray-700 hover:text-gold-500 font-medium transition <?php echo $currentPage === 'index' ? 'active text-gold-500' : ''; ?>">
                     Home
                 </a>
-                
+
                 <div class="dropdown relative">
                     <a href="<?php echo SITE_URL; ?>/products.php" class="nav-link text-gray-700 hover:text-gold-500 font-medium transition flex items-center gap-1 <?php echo $currentPage === 'products' ? 'active text-gold-500' : ''; ?>">
                         Shop <i class="bi bi-chevron-down text-xs"></i>
@@ -518,7 +571,7 @@ if (empty($navCategories)) {
                         <?php endforeach; ?>
                     </div>
                 </div>
-                
+
                 <a href="<?php echo SITE_URL; ?>/testimonial.php" class="nav-link text-gray-700 hover:text-gold-500 font-medium transition <?php echo $currentPage === 'testimonial' ? 'active text-gold-500' : ''; ?>">
                     Reviews
                 </a>
@@ -535,19 +588,19 @@ if (empty($navCategories)) {
                 <button onclick="toggleSearch()" class="p-2 text-gray-600 hover:text-gold-500 hover:bg-gold-50 rounded-full transition">
                     <i class="bi bi-search text-xl"></i>
                 </button>
-                
+
                 <a href="wishlist.php" class="relative p-2 text-gray-600 hover:text-gold-500 hover:bg-gold-50 rounded-full transition hidden md:flex">
                     <i class="bi bi-heart text-xl"></i>
                     <span id="wishlist-count" class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden">0</span>
                 </a>
-                
+
                 <a href="<?php echo SITE_URL; ?>/cart.php" class="relative p-2 text-gray-600 hover:text-gold-500 hover:bg-gold-50 rounded-full transition group">
                     <i class="bi bi-bag text-xl group-hover:animate-bounce"></i>
                     <span data-cart-count class="absolute -top-1 -right-1 w-5 h-5 bg-gold-500 text-white text-xs rounded-full flex items-center justify-center animate-pulse <?php echo $cartCount > 0 ? '' : 'hidden'; ?>">
                         <?php echo $cartCount > 0 ? $cartCount : '0'; ?>
                     </span>
                 </a>
-                
+
                 <?php if(isLoggedIn()): ?>
                     <div class="dropdown relative hidden md:block">
                         <button class="flex items-center gap-2 p-2 text-gray-600 hover:text-gold-500 rounded-full transition">
@@ -604,12 +657,12 @@ if (empty($navCategories)) {
             </div>
         </div>
     </nav>
-    
+
     <!-- Search Overlay -->
     <div id="search-overlay" class="hidden absolute top-full left-0 right-0 bg-white shadow-2xl border-t border-gray-100 p-6">
         <div class="container mx-auto max-w-2xl">
             <form action="<?php echo SITE_URL; ?>/search.php" method="GET" class="relative">
-                <input type="text" name="q" placeholder="Search for watches, smartwatches, accessories..." 
+                <input type="text" name="q" placeholder="Search for watches, rings, earrings, glasses, chains..."
                        class="w-full px-6 py-4 pr-14 text-lg border-2 border-gold-200 rounded-full focus:border-gold-500 focus:outline-none transition">
                 <button type="submit" class="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-gold-500 text-white rounded-full hover:bg-gold-600 transition">
                     <i class="bi bi-search"></i>
@@ -617,9 +670,10 @@ if (empty($navCategories)) {
             </form>
             <div class="mt-4 flex flex-wrap gap-2">
                 <span class="text-sm text-gray-500">Popular:</span>
-                <a href="<?php echo SITE_URL; ?>/products.php?search=smartwatch" class="text-sm px-3 py-1 bg-gold-50 text-gold-600 rounded-full hover:bg-gold-100 transition">Smart Watches</a>
-                <a href="<?php echo SITE_URL; ?>/products.php?search=luxury" class="text-sm px-3 py-1 bg-gold-50 text-gold-600 rounded-full hover:bg-gold-100 transition">Luxury</a>
-                <a href="<?php echo SITE_URL; ?>/products.php?search=automatic" class="text-sm px-3 py-1 bg-gold-50 text-gold-600 rounded-full hover:bg-gold-100 transition">Automatic</a>
+                <a href="<?php echo SITE_URL; ?>/products.php?search=men+classic+watches" class="text-sm px-3 py-1 bg-gold-50 text-gold-600 rounded-full hover:bg-gold-100 transition">Men Classic Watches</a>
+                <a href="<?php echo SITE_URL; ?>/products.php?search=earrings" class="text-sm px-3 py-1 bg-gold-50 text-gold-600 rounded-full hover:bg-gold-100 transition">Earrings</a>
+                <a href="<?php echo SITE_URL; ?>/products.php?search=rings" class="text-sm px-3 py-1 bg-gold-50 text-gold-600 rounded-full hover:bg-gold-100 transition">Rings</a>
+                <a href="<?php echo SITE_URL; ?>/products.php?search=chains" class="text-sm px-3 py-1 bg-gold-50 text-gold-600 rounded-full hover:bg-gold-100 transition">Chains</a>
             </div>
         </div>
     </div>
@@ -654,7 +708,7 @@ if (empty($navCategories)) {
                 </div>
             </div>
         <?php endif; ?>
-        
+
         <nav class="px-4 py-4 space-y-2">
             <a href="<?php echo SITE_URL; ?>/index.php" class="flex items-center gap-3 px-4 py-3 rounded-xl <?php echo $currentPage === 'index' ? 'bg-gold-50 text-gold-700 border border-gold-200' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'; ?> transition">
                 <i class="bi bi-house text-lg"></i> Home
@@ -662,7 +716,7 @@ if (empty($navCategories)) {
             <a href="<?php echo SITE_URL; ?>/products.php" class="flex items-center gap-3 px-4 py-3 rounded-xl <?php echo $currentPage === 'products' ? 'bg-gold-50 text-gold-700 border border-gold-200' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'; ?> transition">
                 <i class="bi bi-grid text-lg"></i> Products
             </a>
-            
+
             <a href="<?php echo SITE_URL; ?>/cart.php" class="flex items-center justify-between px-4 py-3 rounded-xl <?php echo $currentPage === 'cart' ? 'bg-gold-50 text-gold-700 border border-gold-200' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'; ?> transition">
                 <span class="flex items-center gap-3">
                     <i class="bi bi-bag text-lg"></i> Shopping Cart
@@ -671,11 +725,11 @@ if (empty($navCategories)) {
                     <?php echo $cartCount > 0 ? $cartCount : '0'; ?>
                 </span>
             </a>
-            
+
             <a href="<?php echo SITE_URL; ?>/wishlist.php" class="flex items-center gap-3 px-4 py-3 rounded-xl <?php echo $currentPage === 'wishlist' ? 'bg-gold-50 text-gold-700 border border-gold-200' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'; ?> transition">
                 <i class="bi bi-heart text-lg"></i> Wishlist
             </a>
-            
+
             <a href="<?php echo SITE_URL; ?>/testimonial.php" class="flex items-center gap-3 px-4 py-3 rounded-xl <?php echo $currentPage === 'testimonial' ? 'bg-gold-50 text-gold-700 border border-gold-200' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'; ?> transition">
                 <i class="bi bi-star text-lg"></i> Reviews
             </a>
@@ -686,7 +740,7 @@ if (empty($navCategories)) {
                 <i class="bi bi-envelope text-lg"></i> Contact
             </a>
         </nav>
-        
+
         <div class="px-4 pb-6 pt-2 border-t border-slate-200 space-y-3">
             <?php if(!isLoggedIn()): ?>
                 <a href="<?php echo SITE_URL; ?>/login.php" class="flex items-center justify-center gap-2 w-full py-3 border border-gold-400 text-gold-700 rounded-xl font-medium hover:bg-gold-50 transition">
@@ -757,7 +811,7 @@ if (empty($navCategories)) {
     function toggleSearch() {
         document.getElementById('search-overlay').classList.toggle('hidden');
     }
-    
+
     // Toggle Mobile Menu
     function toggleMobileMenu() {
         const menu = document.getElementById('mobile-menu');
@@ -767,7 +821,7 @@ if (empty($navCategories)) {
         icon.classList.toggle('bi-x-lg', isActive);
         document.body.classList.toggle('overflow-hidden', isActive);
     }
-    
+
     // Close mobile menu when clicking outside
     document.getElementById('mobile-menu').addEventListener('click', function(e) {
         if (e.target === this) {
@@ -784,7 +838,7 @@ if (empty($navCategories)) {
             }
         });
     });
-    
+
     // Update wishlist count
     function updateWishlistCount() {
         const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');

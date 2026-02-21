@@ -1,7 +1,7 @@
 <?php
 $footerSiteName = getSiteDisplayName(SITE_NAME);
 [$footerSiteNamePrimary, $footerSiteNameSecondary] = getSiteNameParts(SITE_NAME);
-$footerDescription = getSetting('site_description', 'Premium luxury watches, smartwatches, and accessories for the discerning individual. Elegance on your wrist.');
+$footerDescription = getSetting('site_description', 'Premium jewelry store for watches, rings, earrings, glasses, and chains.');
 $footerEmail = getSetting('site_email', ADMIN_EMAIL);
 $footerPhone = getSetting('site_phone', '+2348000000000');
 $footerPhoneHref = formatPhoneLink($footerPhone);
@@ -18,230 +18,80 @@ $footerSocialLinks = [
 ];
 
 $footerCategories = [];
+$allowedFooterCategories = getStoreCategoryOptions();
 $footerCategoriesResult = @$conn->query("SELECT category FROM products WHERE status = 'active' AND category IS NOT NULL AND category != '' GROUP BY category ORDER BY COUNT(*) DESC, category ASC LIMIT 6");
 if ($footerCategoriesResult instanceof mysqli_result) {
     while ($row = $footerCategoriesResult->fetch_assoc()) {
-        $footerCategories[] = $row['category'];
+        if (in_array($row['category'], $allowedFooterCategories, true)) {
+            $footerCategories[] = $row['category'];
+        }
     }
 }
 
 if (empty($footerCategories)) {
-    $footerCategories = ['Smart Watches', 'Luxury Watches', 'Classic Watches', 'Sports Watches', 'Accessories'];
+    $footerCategories = $allowedFooterCategories;
 }
 ?>
 </main>
 
-<!-- Newsletter Section -->
-<section class="bg-gradient-to-br from-gray-900 via-black to-gray-900 py-12 md:py-14 relative overflow-hidden">
-    <!-- Animated Background Elements -->
-    <div class="absolute inset-0">
-        <div class="absolute top-10 left-10 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl animate-blob"></div>
-        <div class="absolute bottom-10 right-10 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
-    </div>
-    
-    <div class="container mx-auto px-4 relative z-10">
-        <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
-            <span class="inline-block px-4 py-2 bg-gold-500/20 text-gold-400 rounded-full text-sm font-medium mb-4">
-                <i class="bi bi-envelope-heart mr-2"></i>Newsletter
-            </span>
-            <h2 class="text-2xl md:text-3xl font-playfair font-bold text-white mb-4">
-                Stay Updated with <span class="gradient-text"><?php echo htmlspecialchars($footerSiteName); ?></span>
-            </h2>
-            <p class="text-gray-400 mb-5">
-                Subscribe to get exclusive offers, new arrivals, and watch care tips delivered to your inbox.
-            </p>
-            
-            <form action="subscribe.php" method="POST" class="flex flex-col sm:flex-row gap-4 justify-center">
-                <div class="relative flex-1 max-w-md">
-                    <i class="bi bi-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                    <input type="email" name="email" required placeholder="Enter your email address" 
-                           class="w-full pl-12 pr-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:border-gold-500 focus:outline-none transition">
-                </div>
-                <button type="submit" class="px-8 py-3 bg-gradient-to-r from-gold-500 to-gold-400 text-black font-semibold rounded-full hover:shadow-lg hover:shadow-gold-500/30 transition transform hover:-translate-y-1">
-                    Subscribe <i class="bi bi-arrow-right ml-2"></i>
-                </button>
-            </form>
-            
-            <p class="text-gray-500 text-sm mt-4">
-                <i class="bi bi-shield-check mr-1"></i> We respect your privacy. Unsubscribe anytime.
-            </p>
-        </div>
-    </div>
-</section>
-
 <!-- Main Footer -->
-<footer class="bg-black text-white pt-10 pb-6">
+<footer class="bg-black text-white pt-6 pb-4">
     <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pb-5 border-b border-white/10">
             <!-- Brand Column -->
-            <div data-aos="fade-up" data-aos-delay="100">
-                <a href="index.php" class="flex items-center gap-3 mb-4">
-                    <div class="w-12 h-12 bg-gradient-to-br from-gold-500 to-gold-400 rounded-full flex items-center justify-center">
-                        <span class="text-white font-playfair font-bold text-xl"><?php echo strtoupper(substr($footerSiteNamePrimary, 0, 1)); ?></span>
+            <div data-aos="fade-up" data-aos-delay="100" class="space-y-3">
+                <a href="index.php" class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-gradient-to-br from-gold-500 to-gold-400 rounded-full flex items-center justify-center">
+                        <span class="text-white font-playfair font-bold text-lg"><?php echo strtoupper(substr($footerSiteNamePrimary, 0, 1)); ?></span>
                     </div>
-                    <span class="text-2xl font-playfair font-bold"><?php echo htmlspecialchars($footerSiteNamePrimary); ?><?php if ($footerSiteNameSecondary !== ''): ?><span class="text-gold-400"><?php echo htmlspecialchars(' ' . $footerSiteNameSecondary); ?></span><?php endif; ?></span>
+                    <span class="text-lg font-playfair font-bold"><?php echo htmlspecialchars($footerSiteNamePrimary); ?><?php if ($footerSiteNameSecondary !== ''): ?><span class="text-gold-400"><?php echo htmlspecialchars(' ' . $footerSiteNameSecondary); ?></span><?php endif; ?></span>
                 </a>
-                <p class="text-gray-400 mb-4 leading-relaxed">
+                <p class="hidden md:block text-gray-400 text-sm leading-relaxed max-w-md">
                     <?php echo htmlspecialchars($footerDescription); ?>
                 </p>
                 <div class="flex gap-3">
                     <?php foreach ($footerSocialLinks as $icon => $url): ?>
                         <?php if (!empty($url)): ?>
-                            <a href="<?php echo htmlspecialchars($url); ?>" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold-500 transition group">
+                            <a href="<?php echo htmlspecialchars($url); ?>" target="_blank" rel="noopener noreferrer" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold-500 transition group">
                                 <i class="bi bi-<?php echo $icon; ?> text-gray-400 group-hover:text-white transition"></i>
                             </a>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </div>
             </div>
-            
+
             <!-- Quick Links -->
-            <div data-aos="fade-up" data-aos-delay="200" class="hidden">
-                <h4 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <span class="w-8 h-[2px] bg-gold-500"></span> Quick Links
-                </h4>
-                <ul class="space-y-2">
-                    <li>
-                        <a href="index.php" class="text-gray-400 hover:text-gold-400 transition flex items-center gap-2 group">
-                            <i class="bi bi-chevron-right text-gold-500 text-sm group-hover:translate-x-1 transition-transform"></i>
-                            Home
-                        </a>
-                    </li>
-                    <li>
-                        <a href="products.php" class="text-gray-400 hover:text-gold-400 transition flex items-center gap-2 group">
-                            <i class="bi bi-chevron-right text-gold-500 text-sm group-hover:translate-x-1 transition-transform"></i>
-                            Shop All Products
-                        </a>
-                    </li>
-                    <li>
-                        <a href="about.php" class="text-gray-400 hover:text-gold-400 transition flex items-center gap-2 group">
-                            <i class="bi bi-chevron-right text-gold-500 text-sm group-hover:translate-x-1 transition-transform"></i>
-                            About Us
-                        </a>
-                    </li>
-                    <li>
-                        <a href="gallery.php" class="text-gray-400 hover:text-gold-400 transition flex items-center gap-2 group">
-                            <i class="bi bi-chevron-right text-gold-500 text-sm group-hover:translate-x-1 transition-transform"></i>
-                            Gallery
-                        </a>
-                    </li>
-                    <li>
-                        <a href="testimonial.php" class="text-gray-400 hover:text-gold-400 transition flex items-center gap-2 group">
-                            <i class="bi bi-chevron-right text-gold-500 text-sm group-hover:translate-x-1 transition-transform"></i>
-                            Customer Reviews
-                        </a>
-                    </li>
-                    <li>
-                        <a href="contact.php" class="text-gray-400 hover:text-gold-400 transition flex items-center gap-2 group">
-                            <i class="bi bi-chevron-right text-gold-500 text-sm group-hover:translate-x-1 transition-transform"></i>
-                            Contact Us
-                        </a>
-                    </li>
+            <div data-aos="fade-up" data-aos-delay="200">
+                <h4 class="text-base font-semibold mb-3">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.php" class="text-gray-400 hover:text-gold-400 transition">Home</a></li>
+                    <li><a href="products.php" class="text-gray-400 hover:text-gold-400 transition">Shop</a></li>
+                    <li><a href="about.php" class="text-gray-400 hover:text-gold-400 transition">About</a></li>
+                    <li><a href="contact.php" class="text-gray-400 hover:text-gold-400 transition">Contact</a></li>
                 </ul>
             </div>
-            
-            <!-- Shop Categories -->
-            <div data-aos="fade-up" data-aos-delay="300" class="hidden">
-                <h4 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <span class="w-8 h-[2px] bg-gold-500"></span> Categories
-                </h4>
-                <ul class="space-y-2">
-                    <?php foreach ($footerCategories as $footerCategory): ?>
+
+            <!-- Shop + Contact -->
+            <div data-aos="fade-up" data-aos-delay="300">
+                <h4 class="text-base font-semibold mb-3">Shop & Contact</h4>
+                <ul class="space-y-2 text-sm">
+                    <?php foreach (array_slice($footerCategories, 0, 3) as $footerCategory): ?>
                         <li>
-                            <a href="products.php?category=<?php echo urlencode($footerCategory); ?>" class="text-gray-400 hover:text-gold-400 transition flex items-center gap-2 group">
-                                <i class="bi bi-chevron-right text-gold-500 text-sm group-hover:translate-x-1 transition-transform"></i>
+                            <a href="products.php?category=<?php echo urlencode($footerCategory); ?>" class="text-gray-400 hover:text-gold-400 transition">
                                 <?php echo htmlspecialchars($footerCategory); ?>
                             </a>
                         </li>
                     <?php endforeach; ?>
-                    <li>
-                        <a href="products.php?featured=1" class="text-gray-400 hover:text-gold-400 transition flex items-center gap-2 group">
-                            <i class="bi bi-chevron-right text-gold-500 text-sm group-hover:translate-x-1 transition-transform"></i>
-                            Best Sellers
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            
-            <!-- Contact Info -->
-            <div data-aos="fade-up" data-aos-delay="400">
-                <h4 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <span class="w-8 h-[2px] bg-gold-500"></span> Contact Us
-                </h4>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-4">
-                        <div class="w-10 h-10 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="bi bi-geo-alt text-gold-400"></i>
-                        </div>
-                        <div>
-                            <p class="font-medium text-white">Location</p>
-                            <p class="text-gray-400 text-sm"><?php echo nl2br(htmlspecialchars($footerAddress)); ?></p>
-                        </div>
-                    </li>
-                    <li class="flex items-start gap-4">
-                        <div class="w-10 h-10 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="bi bi-telephone text-gold-400"></i>
-                        </div>
-                        <div>
-                            <p class="font-medium text-white">Phone</p>
-                            <a href="tel:<?php echo htmlspecialchars($footerPhoneHref); ?>" class="text-gray-400 text-sm hover:text-gold-400 transition"><?php echo htmlspecialchars($footerPhone); ?></a>
-                        </div>
-                    </li>
-                    <li class="flex items-start gap-4">
-                        <div class="w-10 h-10 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="bi bi-envelope text-gold-400"></i>
-                        </div>
-                        <div>
-                            <p class="font-medium text-white">Email</p>
-                            <a href="mailto:<?php echo htmlspecialchars($footerEmail); ?>" class="text-gray-400 text-sm hover:text-gold-400 transition"><?php echo htmlspecialchars($footerEmail); ?></a>
-                        </div>
-                    </li>
-                    <li class="flex items-start gap-4">
-                        <div class="w-10 h-10 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="bi bi-clock text-gold-400"></i>
-                        </div>
-                        <div>
-                            <p class="font-medium text-white">Hours</p>
-                            <p class="text-gray-400 text-sm">Mon - Sat: 9AM - 8PM<br>Sunday: 12PM - 6PM</p>
-                        </div>
-                    </li>
+                    <li><a href="tel:<?php echo htmlspecialchars($footerPhoneHref); ?>" class="text-gray-400 hover:text-gold-400 transition"><?php echo htmlspecialchars($footerPhone); ?></a></li>
+                    <li><a href="mailto:<?php echo htmlspecialchars($footerEmail); ?>" class="text-gray-400 hover:text-gold-400 transition"><?php echo htmlspecialchars($footerEmail); ?></a></li>
+                    <li><span class="text-gray-500 text-xs"><?php echo nl2br(htmlspecialchars($footerAddress)); ?></span></li>
                 </ul>
             </div>
         </div>
-        
-        <!-- Payment Methods & Trust Badges -->
-        <div class="border-t border-white/10 pt-6 mb-6">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="flex items-center gap-6">
-                    <span class="text-gray-500 text-sm">We Accept:</span>
-                    <div class="flex items-center gap-4">
-                        <img src="https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/visa.svg" alt="Visa" class="h-6 opacity-50 hover:opacity-100 transition invert">
-                        <img src="https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/mastercard.svg" alt="Mastercard" class="h-6 opacity-50 hover:opacity-100 transition invert">
-                        <i class="bi bi-credit-card text-2xl text-gray-500 hover:text-gold-400 transition"></i>
-                        <i class="bi bi-bank text-2xl text-gray-500 hover:text-gold-400 transition"></i>
-                    </div>
-                </div>
-                
-                <div class="flex items-center gap-6">
-                    <div class="flex items-center gap-2 text-gray-500 text-sm">
-                        <i class="bi bi-shield-check text-gold-400"></i> Secure Checkout
-                    </div>
-                    <div class="flex items-center gap-2 text-gray-500 text-sm">
-                        <i class="bi bi-truck text-gold-400"></i> Fast Delivery
-                    </div>
-                    <div class="flex items-center gap-2 text-gray-500 text-sm">
-                        <i class="bi bi-arrow-repeat text-gold-400"></i> Easy Returns
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Copyright -->
-        <div class="border-t border-white/10 pt-6 text-center">
-            <p class="text-gray-500 text-sm">
-                &copy; <?php echo date('Y'); ?> <span class="text-gold-400"><?php echo htmlspecialchars($footerSiteName); ?></span>. All rights reserved.
-            </p>
-            <div class="flex justify-center flex-wrap gap-4 md:gap-6 mt-3 text-sm">
+
+        <div class="pt-4 flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
+            <p class="text-gray-500 text-xs">&copy; <?php echo date('Y'); ?> <span class="text-gold-400"><?php echo htmlspecialchars($footerSiteName); ?></span>. All rights reserved.</p>
+            <div class="flex justify-center flex-wrap gap-3 text-xs">
                 <a href="privacy.php" class="text-gray-500 hover:text-gold-400 transition">Privacy Policy</a>
                 <a href="terms.php" class="text-gray-500 hover:text-gold-400 transition">Terms of Service</a>
                 <a href="refund.php" class="text-gray-500 hover:text-gold-400 transition">Refund Policy</a>

@@ -37,7 +37,7 @@ require_once 'includes/header.php';
 ?>
 
 <!-- Hero Section -->
-<section class="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-24 overflow-hidden">
+<section class="site-hero-bg relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-24 overflow-hidden">
     <!-- Animated Background -->
     <div class="absolute inset-0">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl animate-blob"></div>
@@ -69,7 +69,7 @@ require_once 'includes/header.php';
                 What Our Customers <span class="gradient-text">Say</span>
             </h1>
             <p class="text-gray-400 text-xl">
-                Real reviews from real customers who love their Syre Bijouteries timepieces
+                Real reviews from real customers who love their Syre Bijouteries products
             </p>
             
             <!-- Stats -->
@@ -106,42 +106,42 @@ require_once 'includes/header.php';
                 [
                     'name' => 'Chukwuemeka Adeyemi',
                     'rating' => 5,
-                    'message' => 'Absolutely love my new Syre Pro Elite Smartwatch! The quality is amazing and the features are exactly what I needed. Will definitely be ordering again!',
+                    'message' => 'Absolutely love my new Syre piece. The quality is amazing and the finishing is exactly what I needed. I will definitely order again.',
                     'image' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100',
                     'location' => 'Lagos'
                 ],
                 [
                     'name' => 'Emeka Okonkwo',
                     'rating' => 5,
-                    'message' => 'I\'ve tried many watch vendors but Syre Bijouteries is by far the best! The customer service is excellent and the timepieces are top-notch quality.',
+                    'message' => 'I\'ve tried many fashion stores, but Syre Bijouteries is by far the best. Customer service is excellent and product quality is top-tier.',
                     'image' => 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100',
                     'location' => 'Abuja'
                 ],
                 [
                     'name' => 'Adaora Nwosu',
                     'rating' => 5,
-                    'message' => 'My Chrono Master looks so elegant! I get compliments everywhere I go. The shipping was fast and the watch came exactly as described.',
+                    'message' => 'My order looks so elegant. I get compliments everywhere I go. Shipping was fast and the product came exactly as described.',
                     'image' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100',
                     'location' => 'Port Harcourt'
                 ],
                 [
                     'name' => 'Olumide Bakare',
                     'rating' => 4,
-                    'message' => 'Great quality watches at reasonable prices. The automatic movement is smooth and the customer support team was very helpful with sizing.',
+                    'message' => 'Great quality products at reasonable prices. The customer support team was very helpful with sizing and fit.',
                     'image' => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100',
                     'location' => 'Ibadan'
                 ],
                 [
                     'name' => 'Blessing Okoro',
                     'rating' => 5,
-                    'message' => 'This is my 3rd purchase from Syre Bijouteries and they never disappoint. The watches are always authentic and the 2-year warranty gives me peace of mind.',
+                    'message' => 'This is my 3rd purchase from Syre Bijouteries and they never disappoint. The products are authentic and the warranty gives me peace of mind.',
                     'image' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100',
                     'location' => 'Enugu'
                 ],
                 [
                     'name' => 'Tunde Eze',
                     'rating' => 5,
-                    'message' => 'I ordered the Royal Heritage collection watch for my wedding anniversary and my wife loved it! Thank you Syre Bijouteries for making our day special.',
+                    'message' => 'I ordered from the Royal Heritage collection for my wedding anniversary and my wife loved it. Thank you Syre Bijouteries for making our day special.',
                     'image' => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100',
                     'location' => 'Owerri'
                 ]
@@ -233,7 +233,7 @@ require_once 'includes/header.php';
             <h2 class="text-4xl font-playfair font-bold text-gray-900 mt-2">
                 Video <span class="gradient-text">Testimonials</span>
             </h2>
-            <p class="text-gray-500 mt-4">Watch real customers share their transformation stories</p>
+            <p class="text-gray-500 mt-4">Watch real customers share their style stories</p>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -246,7 +246,7 @@ require_once 'includes/header.php';
                     </div>
                 </div>
                 <div class="absolute bottom-4 left-4 right-4">
-                    <p class="text-white font-semibold">My Wedding Watch Selection</p>
+                    <p class="text-white font-semibold">My Wedding Jewelry Selection</p>
                     <p class="text-gray-300 text-sm">2:45</p>
                 </div>
             </div>
@@ -260,7 +260,7 @@ require_once 'includes/header.php';
                     </div>
                 </div>
                 <div class="absolute bottom-4 left-4 right-4">
-                    <p class="text-white font-semibold">First Smart Watch Unboxing</p>
+                    <p class="text-white font-semibold">First Store Unboxing</p>
                     <p class="text-gray-300 text-sm">4:12</p>
                 </div>
             </div>
@@ -274,7 +274,7 @@ require_once 'includes/header.php';
                     </div>
                 </div>
                 <div class="absolute bottom-4 left-4 right-4">
-                    <p class="text-white font-semibold">6 Month Watch Review</p>
+                    <p class="text-white font-semibold">6 Month Product Review</p>
                     <p class="text-gray-300 text-sm">3:28</p>
                 </div>
             </div>

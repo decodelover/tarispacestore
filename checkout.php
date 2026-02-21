@@ -154,7 +154,7 @@ $states = ['Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benu
 <?php include __DIR__ . '/includes/header.php'; ?>
 
 <!-- Checkout Hero -->
-<section class="relative bg-gradient-to-br from-gray-900 via-black to-gray-900 py-16 overflow-hidden">
+<section class="site-hero-bg relative bg-gradient-to-br from-gray-900 via-black to-gray-900 py-16 overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="absolute top-10 right-10 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl animate-blob"></div>
         <div class="absolute bottom-10 left-10 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>

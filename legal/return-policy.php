@@ -27,10 +27,10 @@ require_once __DIR__ . '/../includes/config.php';
         <p class="mb-4">Your item must meet the following conditions to be eligible for return:</p>
         <ul class="list-disc list-inside mb-6 space-y-2">
             <li>Request made within 30 days of purchase</li>
-            <li>Watch must be in original, unused condition</li>
+            <li>Item must be in original, unused condition</li>
             <li>Original packaging and tags must be intact</li>
             <li>No signs of styling, installation, or damage</li>
-            <li>Watch has not been worn or used</li>
+            <li>Item has not been worn or used</li>
             <li>Original invoice or proof of purchase is provided</li>
         </ul>
 
@@ -67,8 +67,8 @@ require_once __DIR__ . '/../includes/config.php';
         </p>
         <ul class="list-disc list-inside mb-6 space-y-2">
             <li>Items purchased more than 30 days ago</li>
-            <li>Worn or used watches</li>
-            <li>Altered or tampered watches</li>
+            <li>Worn or used items</li>
+            <li>Altered or tampered items</li>
             <li>Damaged items (intentional or negligent)</li>
             <li>Items without original tags and packaging</li>
             <li>Clearance or sale items (unless defective)</li>

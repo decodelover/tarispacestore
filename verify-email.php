@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 // Create welcome notification
                 $welcome_title = $conn->real_escape_string("Welcome to Syre Bijouteries!");
-                $welcome_message = $conn->real_escape_string("Your email has been verified. Thank you for joining us! Browse our collection of premium timepieces and enjoy exclusive offers.");
+                $welcome_message = $conn->real_escape_string("Your email has been verified. Thank you for joining us! Browse our collection of premium jewelry and accessories and enjoy exclusive offers.");
                 $notif_query = "INSERT INTO user_notifications (user_id, type, title, message, link) 
                                VALUES ($userId, 'system', '$welcome_title', '$welcome_message', 'products.php')";
                 $conn->query($notif_query);

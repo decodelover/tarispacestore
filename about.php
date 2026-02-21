@@ -6,7 +6,7 @@ require_once 'includes/header.php';
 ?>
 
 <!-- Hero Section -->
-<section class="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-24 overflow-hidden">
+<section class="site-hero-bg relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-24 overflow-hidden">
     <!-- Animated Background -->
     <div class="absolute inset-0">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl animate-blob"></div>
@@ -36,10 +36,10 @@ require_once 'includes/header.php';
             
             <h1 class="text-4xl md:text-6xl font-playfair font-bold text-white mb-6">
                 Crafting Excellence, <br>
-                <span class="gradient-text">One Timepiece at a Time</span>
+                <span class="gradient-text">One Collection at a Time</span>
             </h1>
             <p class="text-gray-400 text-xl max-w-2xl mx-auto">
-                Discover the passion, dedication, and expertise that make Syre Bijouteries the premier destination for premium watches and timepieces.
+                Discover the passion, dedication, and expertise that make Syre Bijouteries a premier destination for jewelry and lifestyle accessories.
             </p>
         </div>
     </div>
@@ -55,21 +55,21 @@ require_once 'includes/header.php';
                     <div class="space-y-4">
                         <div class="rounded-2xl overflow-hidden shadow-2xl img-zoom">
                             <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400" 
-                                 alt="Luxury watches" class="w-full h-64 object-cover">
+                                 alt="Luxury jewelry" class="w-full h-64 object-cover">
                         </div>
                         <div class="rounded-2xl overflow-hidden shadow-2xl img-zoom">
                             <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400" 
-                                 alt="Smart watch" class="w-full h-48 object-cover">
+                                 alt="Modern accessories" class="w-full h-48 object-cover">
                         </div>
                     </div>
                     <div class="space-y-4 pt-8">
                         <div class="rounded-2xl overflow-hidden shadow-2xl img-zoom">
                             <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=400" 
-                                 alt="Watch collection" class="w-full h-48 object-cover">
+                                 alt="Jewelry collection" class="w-full h-48 object-cover">
                         </div>
                         <div class="rounded-2xl overflow-hidden shadow-2xl img-zoom">
                             <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400" 
-                                 alt="Watchmaking" class="w-full h-64 object-cover">
+                                 alt="Jewelry craftsmanship" class="w-full h-64 object-cover">
                         </div>
                     </div>
                 </div>
@@ -85,15 +85,15 @@ require_once 'includes/header.php';
             <div data-aos="fade-left">
                 <span class="text-gold-500 font-semibold uppercase tracking-wider text-sm">Who We Are</span>
                 <h2 class="text-4xl font-playfair font-bold text-gray-900 mt-2 mb-6">
-                    Your Partner in <span class="gradient-text">Horological Excellence</span>
+                    Your Partner in <span class="gradient-text">Style Excellence</span>
                 </h2>
                 
                 <p class="text-gray-600 text-lg leading-relaxed mb-6">
-                    Founded in 2014, Syre Bijouteries has grown from a small boutique to become Nigeria's most trusted destination for premium watches and timepieces. Our journey began with a simple mission: to bring world-class horology to the discerning African market.
+                    Founded in 2014, Syre Bijouteries has grown from a small boutique to become one of Nigeria's most trusted destinations for premium jewelry and accessories. Our journey began with a simple mission: to bring world-class style essentials to the discerning African market.
                 </p>
                 
                 <p class="text-gray-600 leading-relaxed mb-8">
-                    We source our timepieces directly from the finest manufacturers, ensuring that every watch meets our rigorous quality standards. Our team of experts carefully curates each collection to bring you the latest innovations and timeless classics that complement your sophisticated lifestyle.
+                    We source our products directly from trusted manufacturers and artisans, ensuring that every item meets rigorous quality standards. Our team carefully curates each collection to bring you modern trends and timeless classics that complement your lifestyle.
                 </p>
                 
                 <!-- Features -->
@@ -161,20 +161,20 @@ require_once 'includes/header.php';
                 </div>
                 <h3 class="text-2xl font-playfair font-bold text-gray-900 mb-4">Our Mission</h3>
                 <p class="text-gray-600 leading-relaxed">
-                    To provide discerning customers with access to premium quality timepieces that reflect their style and status. We believe that a great watch can transform not just how you look, but how you present yourself to the world.
+                    To provide discerning customers with access to premium quality jewelry and accessories that reflect their style and status. We believe that the right pieces can transform not just how you look, but how you present yourself to the world.
                 </p>
                 <ul class="mt-6 space-y-3">
                     <li class="flex items-center gap-3 text-gray-600">
                         <i class="bi bi-check-circle-fill text-gold-500"></i>
-                        Provide affordable luxury timepieces
+                        Provide affordable luxury products
                     </li>
                     <li class="flex items-center gap-3 text-gray-600">
                         <i class="bi bi-check-circle-fill text-gold-500"></i>
-                        Offer expert horological advice and support
+                        Offer expert style guidance and support
                     </li>
                     <li class="flex items-center gap-3 text-gray-600">
                         <i class="bi bi-check-circle-fill text-gold-500"></i>
-                        Build a community of watch enthusiasts
+                        Build a community of fashion enthusiasts
                     </li>
                 </ul>
             </div>
@@ -186,7 +186,7 @@ require_once 'includes/header.php';
                 </div>
                 <h3 class="text-2xl font-playfair font-bold mb-4">Our Vision</h3>
                 <p class="text-gray-400 leading-relaxed">
-                    To become Africa's leading watch retailer, recognized globally for our commitment to quality, innovation, and customer satisfaction. We envision a world where premium timepieces are accessible to all who appreciate fine craftsmanship.
+                    To become Africa's leading lifestyle store, recognized globally for quality, innovation, and customer satisfaction. We envision a world where premium jewelry and accessories are accessible to everyone who appreciates fine craftsmanship.
                 </p>
                 <ul class="mt-6 space-y-3">
                     <li class="flex items-center gap-3 text-gray-400">
@@ -195,7 +195,7 @@ require_once 'includes/header.php';
                     </li>
                     <li class="flex items-center gap-3 text-gray-400">
                         <i class="bi bi-star-fill text-gold-400"></i>
-                        Pioneer smart horology solutions
+                        Pioneer modern lifestyle solutions
                     </li>
                     <li class="flex items-center gap-3 text-gray-400">
                         <i class="bi bi-star-fill text-gold-400"></i>
@@ -404,7 +404,7 @@ require_once 'includes/header.php';
                 Ready to Elevate Your <span class="gradient-text">Style?</span>
             </h2>
             <p class="text-gray-400 text-xl mb-10">
-                Join thousands of satisfied customers who trust Syre Bijouteries for their premium timepieces.
+                Join thousands of satisfied customers who trust Syre Bijouteries for premium jewelry and accessories.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="products.php" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gold-500 text-black rounded-full font-semibold hover:bg-gold-400 transition btn-glow">

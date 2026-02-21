@@ -9,7 +9,7 @@ require_once 'includes/header.php';
 ?>
 
 <!-- Hero Section -->
-<section class="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-16 overflow-hidden">
+<section class="site-hero-bg relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-16 overflow-hidden">
     <div class="absolute inset-0">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl animate-blob"></div>
         <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-gold-400/10 rounded-full blur-3xl animate-blob animation-delay-300"></div>
@@ -27,7 +27,7 @@ require_once 'includes/header.php';
                 Frequently Asked <span class="bg-gradient-to-r from-gold-400 to-gold-500 bg-clip-text text-transparent">Questions</span>
             </h1>
             <p class="text-gray-400 text-lg">
-                Find answers to common questions about our timepieces, orders, and policies.
+                Find answers to common questions about our products, orders, and policies.
             </p>
         </div>
     </div>
@@ -57,7 +57,7 @@ require_once 'includes/header.php';
                 <i class="bi bi-bag mr-2"></i>Orders & Shipping
             </button>
             <button onclick="filterFAQ('products')" class="faq-filter px-6 py-3 rounded-full bg-white text-gray-700 font-medium transition hover:bg-gold-50 border border-gray-200" data-category="products">
-                <i class="bi bi-smartwatch mr-2"></i>Products
+                <i class="bi bi-gem mr-2"></i>Products
             </button>
             <button onclick="filterFAQ('payment')" class="faq-filter px-6 py-3 rounded-full bg-white text-gray-700 font-medium transition hover:bg-gold-50 border border-gray-200" data-category="payment">
                 <i class="bi bi-credit-card mr-2"></i>Payment
@@ -66,7 +66,7 @@ require_once 'includes/header.php';
                 <i class="bi bi-arrow-repeat mr-2"></i>Returns & Refunds
             </button>
             <button onclick="filterFAQ('care')" class="faq-filter px-6 py-3 rounded-full bg-white text-gray-700 font-medium transition hover:bg-gold-50 border border-gray-200" data-category="care">
-                <i class="bi bi-tools mr-2"></i>Watch Care
+                <i class="bi bi-tools mr-2"></i>Product Care
             </button>
         </div>
     </div>
@@ -96,7 +96,7 @@ require_once 'includes/header.php';
                             <p class="text-gray-600 leading-relaxed">
                                 <strong>Within Lagos:</strong> 1-2 business days<br>
                                 <strong>Outside Lagos:</strong> 3-5 business days<br><br>
-                                Orders are processed within 1 business day after payment confirmation. All watches are carefully inspected and secured in premium packaging before shipping.
+                                Orders are processed within 1 business day after payment confirmation. All products are carefully inspected and secured in premium packaging before shipping.
                             </p>
                         </div>
                     </div>
@@ -119,7 +119,7 @@ require_once 'includes/header.php';
             <div class="mb-12" data-aos="fade-up" data-aos-delay="100">
                 <h2 class="text-2xl font-playfair font-bold text-gray-900 mb-6 flex items-center gap-3">
                     <span class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center text-gold-600">
-                        <i class="bi bi-smartwatch"></i>
+                        <i class="bi bi-gem"></i>
                     </span>
                     Products
                 </h2>
@@ -127,39 +127,39 @@ require_once 'includes/header.php';
                 <div class="space-y-4 faq-items">
                     <div class="faq-item bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden" data-category="products">
                         <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition" onclick="toggleFAQ(this)">
-                            <span class="font-semibold text-gray-900 pr-4">Are all your watches authentic?</span>
+                            <span class="font-semibold text-gray-900 pr-4">Are your products authentic and quality-checked?</span>
                             <i class="bi bi-plus-lg text-gold-500 text-xl flex-shrink-0 transition-transform"></i>
                         </button>
                         <div class="faq-content hidden px-6 pb-5">
                             <p class="text-gray-600 leading-relaxed">
-                                Yes! All our timepieces are <strong>100% authentic</strong> and sourced directly from authorized distributors. Each watch comes with certificate of authenticity, original warranty, and packaging.
+                                Yes. All products are quality-checked and sourced from trusted distributors. Eligible items include authenticity details, original packaging, and warranty support.
                             </p>
                         </div>
                     </div>
 
                     <div class="faq-item bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden" data-category="products">
                         <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition" onclick="toggleFAQ(this)">
-                            <span class="font-semibold text-gray-900 pr-4">What warranty do your watches come with?</span>
+                            <span class="font-semibold text-gray-900 pr-4">What warranty do your products come with?</span>
                             <i class="bi bi-plus-lg text-gold-500 text-xl flex-shrink-0 transition-transform"></i>
                         </button>
                         <div class="faq-content hidden px-6 pb-5">
                             <p class="text-gray-600 leading-relaxed">
-                                <strong>Luxury Watches:</strong> 2-year international manufacturer warranty<br>
-                                <strong>Smartwatches:</strong> 1-year manufacturer warranty<br>
-                                <strong>Classic Watches:</strong> 1-2 year warranty depending on brand
+                                <strong>Watches (Men/Women/Unisex - Classic/Luxury/Smart):</strong> Up to 2-year manufacturer warranty<br>
+                                <strong>Jewelry & Accessories:</strong> 6-12 month store warranty (where applicable)<br>
+                                <strong>Eyewear & Fashion Pieces:</strong> Product-specific warranty coverage
                             </p>
                         </div>
                     </div>
 
                     <div class="faq-item bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden" data-category="products">
                         <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition" onclick="toggleFAQ(this)">
-                            <span class="font-semibold text-gray-900 pr-4">What's the difference between automatic and quartz?</span>
+                            <span class="font-semibold text-gray-900 pr-4">How do I choose the right size and fit?</span>
                             <i class="bi bi-plus-lg text-gold-500 text-xl flex-shrink-0 transition-transform"></i>
                         </button>
                         <div class="faq-content hidden px-6 pb-5">
                             <p class="text-gray-600 leading-relaxed">
-                                <strong>Automatic:</strong> Powered by wrist motion, intricate craftsmanship, no battery needed.<br>
-                                <strong>Quartz:</strong> Battery powered, extremely accurate, low maintenance.
+                                <strong>Rings:</strong> Follow our size chart and measurement guide.<br>
+                                <strong>Glasses, Chains, and Earrings:</strong> Product dimensions are listed on each product page.
                             </p>
                         </div>
                     </div>
@@ -195,7 +195,7 @@ require_once 'includes/header.php';
                         </button>
                         <div class="faq-content hidden px-6 pb-5">
                             <p class="text-gray-600 leading-relaxed">
-                                Yes! For luxury watches above ₦1,000,000, we offer flexible 3-month and 6-month payment plans. Contact us for details.
+                                Yes. For premium orders above NGN 1,000,000, we offer flexible 3-month and 6-month payment plans. Contact us for details.
                             </p>
                         </div>
                     </div>
@@ -219,7 +219,7 @@ require_once 'includes/header.php';
                         </button>
                         <div class="faq-content hidden px-6 pb-5">
                             <p class="text-gray-600 leading-relaxed">
-                                We offer a <strong>14-day return policy</strong>. Watch must be unworn with protective stickers intact, original packaging included, and all tags attached.
+                                We offer a <strong>14-day return policy</strong>. Items must be unused, in original packaging, and returned with all tags attached.
                             </p>
                         </div>
                     </div>
@@ -238,51 +238,51 @@ require_once 'includes/header.php';
                 </div>
             </div>
 
-            <!-- Watch Care FAQs -->
+            <!-- Product Care FAQs -->
             <div class="mb-12" data-aos="fade-up" data-aos-delay="400">
                 <h2 class="text-2xl font-playfair font-bold text-gray-900 mb-6 flex items-center gap-3">
                     <span class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center text-gold-600">
                         <i class="bi bi-tools"></i>
                     </span>
-                    Watch Care
+                    Product Care
                 </h2>
                 
                 <div class="space-y-4 faq-items">
                     <div class="faq-item bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden" data-category="care">
                         <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition" onclick="toggleFAQ(this)">
-                            <span class="font-semibold text-gray-900 pr-4">How often should I service my watch?</span>
+                            <span class="font-semibold text-gray-900 pr-4">How should I care for jewelry and accessories?</span>
                             <i class="bi bi-plus-lg text-gold-500 text-xl flex-shrink-0 transition-transform"></i>
                         </button>
                         <div class="faq-content hidden px-6 pb-5">
                             <p class="text-gray-600 leading-relaxed">
-                                Mechanical watches should be serviced every <strong>3-5 years</strong>. Service includes movement cleaning, lubrication, timing adjustment, and water resistance testing.
+                                Store jewelry in a dry pouch, avoid harsh chemicals, and wipe with a soft cloth after use. Keep accessories away from prolonged moisture and perfumes.
                             </p>
                         </div>
                     </div>
 
                     <div class="faq-item bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden" data-category="care">
                         <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition" onclick="toggleFAQ(this)">
-                            <span class="font-semibold text-gray-900 pr-4">Can I swim with my watch?</span>
+                            <span class="font-semibold text-gray-900 pr-4">Can I wear these products in water?</span>
                             <i class="bi bi-plus-lg text-gold-500 text-xl flex-shrink-0 transition-transform"></i>
                         </button>
                         <div class="faq-content hidden px-6 pb-5">
                             <p class="text-gray-600 leading-relaxed">
-                                <strong>30m/3ATM:</strong> Splash resistant only<br>
-                                <strong>50m/5ATM:</strong> Light swimming OK<br>
-                                <strong>100m+:</strong> Swimming and diving suitable<br>
-                                Never operate pushers or crown underwater.
+                                Most jewelry and fashion accessories are not designed for swimming.<br>
+                                Remove earrings, rings, chains, and glasses before bathing or swimming.<br>
+                                For watches, follow the product page water-resistance guidance (Classic/Luxury/Smart models vary).<br>
+                                Always dry products immediately if exposed to moisture.
                             </p>
                         </div>
                     </div>
 
                     <div class="faq-item bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden" data-category="care">
                         <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition" onclick="toggleFAQ(this)">
-                            <span class="font-semibold text-gray-900 pr-4">Do you offer watch servicing?</span>
+                            <span class="font-semibold text-gray-900 pr-4">Do you offer product maintenance services?</span>
                             <i class="bi bi-plus-lg text-gold-500 text-xl flex-shrink-0 transition-transform"></i>
                         </button>
                         <div class="faq-content hidden px-6 pb-5">
                             <p class="text-gray-600 leading-relaxed">
-                                Yes! We offer battery replacement, bracelet adjustment, movement service, crystal replacement, water resistance testing, and polishing services.
+                                Yes. We offer support for resizing, strap replacement, basic polishing, and care recommendations depending on product type.
                             </p>
                         </div>
                     </div>
@@ -300,7 +300,7 @@ require_once 'includes/header.php';
             <div class="bg-gradient-to-r from-gold-500 to-gold-400 rounded-3xl p-10 md:p-12">
                 <h2 class="text-3xl font-playfair font-bold text-black mb-4">Still Have Questions?</h2>
                 <p class="text-black/80 mb-8">
-                    Our horological experts are here to help! Reach out to us via any of these channels.
+                    Our product specialists are here to help. Reach out to us via any of these channels.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
                     <a href="contact.php" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-gold-400 font-semibold rounded-full hover:bg-gray-900 transition">

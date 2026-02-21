@@ -204,7 +204,7 @@ require_once 'includes/header.php';
                         <label class="block text-sm font-medium text-gray-700 mb-2">Tagline</label>
                         <input type="text" name="site_tagline" value="<?php echo htmlspecialchars($settings['site_tagline'] ?? ''); ?>"
                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
-                               placeholder="Your premium watch destination">
+                               placeholder="Your premium jewelry and accessories destination">
                     </div>
                     <div class="grid md:grid-cols-2 gap-4">
                         <div>
@@ -230,7 +230,7 @@ require_once 'includes/header.php';
                         <label class="block text-sm font-medium text-gray-700 mb-2">Site Description (SEO)</label>
                         <textarea name="site_description" rows="3"
                                   class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gold-500"
-                                  placeholder="A brief description of your watch business for search engines..."><?php echo htmlspecialchars($settings['site_description'] ?? ''); ?></textarea>
+                                  placeholder="A brief description of your store for search engines..."><?php echo htmlspecialchars($settings['site_description'] ?? ''); ?></textarea>
                     </div>
                 </div>
                 <div class="mt-6">

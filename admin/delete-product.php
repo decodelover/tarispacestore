@@ -3,7 +3,7 @@
  * Admin Delete Product - Syre Bijouteries
  */
 require_once __DIR__ . '/../includes/config.php';
-requireAdmin();
+requireProductManagementAccess();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
     $productId = (int)$_POST['id'];

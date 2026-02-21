@@ -69,7 +69,7 @@ $pageTitle = 'Login';
             <div class="hidden lg:flex flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-10 text-white">
                 <div>
                     <p class="text-xs uppercase tracking-[0.18em] text-gold-300">Member Access</p>
-                    <h1 class="mt-5 font-playfair text-4xl leading-tight">Welcome back to your premium watch account.</h1>
+                    <h1 class="mt-5 font-playfair text-4xl leading-tight">Welcome back to your premium store account.</h1>
                     <p class="mt-4 text-slate-300">Track orders, manage your profile, and continue shopping with a faster checkout experience.</p>
                 </div>
                 <div class="space-y-3">

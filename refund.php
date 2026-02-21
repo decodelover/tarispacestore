@@ -9,7 +9,7 @@ require_once 'includes/header.php';
 ?>
 
 <!-- Hero Section -->
-<section class="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-16 overflow-hidden">
+<section class="site-hero-bg relative bg-gradient-to-br from-gray-900 via-black to-gray-800 py-16 overflow-hidden">
     <div class="absolute inset-0">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl animate-blob"></div>
         <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-gold-400/10 rounded-full blur-3xl animate-blob animation-delay-300"></div>
@@ -106,7 +106,7 @@ require_once 'includes/header.php';
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="bi bi-check text-lg"></i>
-                                <span>Watch is <strong>unused, unworn, and unaltered</strong></span>
+                                <span>Item is <strong>unused, unworn, and unaltered</strong></span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="bi bi-check text-lg"></i>
@@ -140,11 +140,11 @@ require_once 'includes/header.php';
                         <ul class="space-y-2 text-red-700">
                             <li class="flex items-start gap-2">
                                 <i class="bi bi-x text-lg"></i>
-                                <span>Watches that have been <strong>worn or used</strong></span>
+                                <span>Items that have been <strong>worn or used</strong></span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="bi bi-x text-lg"></i>
-                                <span>Watches that have been <strong>resized, modified, or tampered with</strong></span>
+                                <span>Items that have been <strong>resized, modified, or tampered with</strong></span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="bi bi-x text-lg"></i>
@@ -160,7 +160,7 @@ require_once 'includes/header.php';
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="bi bi-x text-lg"></i>
-                                <span><strong>Watch straps</strong> and bands (hygiene reasons)</span>
+                                <span><strong>Earrings and personal wear items</strong> (hygiene reasons)</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="bi bi-x text-lg"></i>
@@ -267,7 +267,7 @@ require_once 'includes/header.php';
                     <ul class="list-disc list-inside text-gray-600 space-y-2 mt-2 ml-4">
                         <li>Contact us <strong>within 48 hours</strong> of delivery</li>
                         <li>Provide photos/videos of the issue</li>
-                        <li>Do NOT wear, resize, or alter the watch</li>
+                        <li>Do NOT wear, resize, or alter the item</li>
                         <li>We will arrange for a <strong>free return pickup</strong> or replacement</li>
                         <li>Full refund OR replacement will be issued upon verification</li>
                     </ul>

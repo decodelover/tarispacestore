@@ -1,7 +1,7 @@
 <?php
 /**
  * Syre Bijouteries - Gallery Page
- * Showcase of Premium Watch Collection
+ * Showcase of Premium Store Collection
  */
 
 require_once __DIR__ . '/includes/config.php';
@@ -44,7 +44,7 @@ include __DIR__ . '/includes/header.php';
 ?>
 
 <!-- Gallery Hero Section -->
-<section class="relative bg-gradient-to-br from-gray-900 via-black to-gray-900 py-20 overflow-hidden">
+<section class="site-hero-bg relative bg-gradient-to-br from-gray-900 via-black to-gray-900 py-20 overflow-hidden">
     <!-- Background Effects -->
     <div class="absolute inset-0">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
@@ -57,10 +57,10 @@ include __DIR__ . '/includes/header.php';
                 <i class="bi bi-collection mr-2"></i>Gallery
             </span>
             <h1 class="text-4xl md:text-5xl font-playfair font-bold text-white mb-6" data-aos="fade-up" data-aos-delay="100">
-                Our <span class="text-gold-400">Watch Collection</span>
+                Our <span class="text-gold-400">Store Collection</span>
             </h1>
             <p class="text-gray-400 text-lg" data-aos="fade-up" data-aos-delay="200">
-                Explore our curated selection of premium timepieces. Each watch in our gallery represents the pinnacle of craftsmanship and elegance.
+                Explore our curated selection of jewelry and lifestyle accessories. Each product in our gallery is selected for craftsmanship, quality, and style.
             </p>
         </div>
     </div>
